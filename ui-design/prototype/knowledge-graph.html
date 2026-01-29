@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识图谱与SOP管理 - 原型图</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-tertiary: #f3f4f6;
+            --bg-elevated: #e5e7eb;
+            --border-default: #e5e7eb;
+            --border-subtle: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --accent-primary: #6366f1;
+            --accent-success: #22c55e;
+            --accent-warning: #f59e0b;
+            --accent-error: #ef4444;
+            --accent-info: #0ea5e9;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --transition-fast: 150ms ease;
+            
+            --node-person: #FF6B6B;
+            --node-organization: #4ECDC4;
+            --node-location: #45B7D1;
+            --node-event: #96CEB4;
+            --node-concept: #a78bfa;
+            --node-document: #f472b6;
+            --node-sop: #22c55e;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* 顶部导航 */
+        .top-nav {
+            height: 56px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-default);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .nav-back:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            margin-left: 24px;
+        }
+        
+        .nav-tab {
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            transition: var(--transition-fast);
+        }
+        
+        .nav-tab:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        .nav-tab.active {
+            background: var(--bg-tertiary);
+            color: var(--accent-primary);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            border: none;
+        }
+        
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-default);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg-elevated);
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+        
+        /* 主容器 */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 56px);
+        }
+        
+        /* 图谱画布区域 */
+        .graph-area {
+            flex: 1;
+            position: relative;
+            background: var(--bg-primary);
+        }
+        
+        /* 工具栏 */
+        .graph-toolbar {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 380px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+        }
+        
+        .toolbar-left {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            padding: 0 14px;
+            width: 280px;
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 10px 0;
+            flex: 1;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .toolbar-btn {
+            padding: 10px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+        }
+        
+        .toolbar-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        .toolbar-right {
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* 图谱画布 */
+        .graph-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        #graphContainer {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 统计面板 */
+        .graph-stats {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            gap: 16px;
+            padding: 12px 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            z-index: 10;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+        
+        .stat-label {
+            color: var(--text-muted);
+        }
+        
+        .stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* 图例 */
+        .legend-panel {
+            position: absolute;
+            bottom: 20px;
+            right: 400px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            z-index: 10;
+        }
+        
+        .legend-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+        
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        /* 缩放控制 */
+        .zoom-controls {
+            position: absolute;
+            bottom: 80px;
+            right: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 10;
+        }
+        
+        .zoom-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-default);
+            background: var(--bg-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--text-secondary);
+        }
+        
+        .zoom-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        /* 右侧面板 */
+        .side-panel {
+            width: 380px;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-default);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .panel-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .panel-tab {
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            transition: var(--transition-fast);
+        }
+        
+        .panel-tab:hover {
+            color: var(--text-primary);
+        }
+        
+        .panel-tab.active {
+            color: var(--accent-primary);
+            border-bottom: 2px solid var(--accent-primary);
+        }
+        
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        /* 节点详情 */
+        .node-card {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .node-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        
+        .node-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .node-info {
+            flex: 1;
+        }
+        
+        .node-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .node-type {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        .node-type .badge {
+            padding: 4px 10px;
+            background: var(--bg-elevated);
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        
+        .node-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .node-action-btn {
+            padding: 8px 14px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .node-action-btn:hover {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+        
+        .property-section {
+            margin-bottom: 20px;
+        }
+        
+        .property-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .property-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .property-item:last-child {
+            border-bottom: none;
+        }
+        
+        .property-key {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        .property-value {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            max-width: 180px;
+            text-align: right;
+        }
+        
+        .property-value.editable {
+            padding: 6px 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-sm);
+            cursor: text;
+        }
+        
+        .property-value.editable:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        /* 关联实体 */
+        .relation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .relation-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .relation-item:hover {
+            background: var(--bg-elevated);
+        }
+        
+        .relation-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        
+        .relation-info {
+            flex: 1;
+        }
+        
+        .relation-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .relation-type {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        /* SOP 管理 */
+        .sop-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .sop-item {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .sop-item:hover {
+            border-color: var(--accent-primary);
+        }
+        
+        .sop-item.active {
+            border-color: var(--accent-success);
+            background: rgba(34, 197, 94, 0.1);
+        }
+        
+        .sop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .sop-title {
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .sop-status {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .sop-status.active {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--accent-success);
+        }
+        
+        .sop-status.draft {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-warning);
+        }
+        
+        .sop-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        
+        .sop-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .sop-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        
+        .sop-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition-fast);
+        }
+        
+        .sop-btn-secondary {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            color: var(--text-primary);
+        }
+        
+        .sop-btn-secondary:hover {
+            background: var(--bg-elevated);
+        }
+        
+        .sop-btn-primary {
+            background: var(--accent-success);
+            border: none;
+            color: white;
+        }
+        
+        /* 更新配置 */
+        .update-section {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .update-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .update-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        
+        .update-option {
+            padding: 16px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-default);
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .update-option:hover {
+            border-color: var(--accent-primary);
+        }
+        
+        .update-option.selected {
+            border-color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .update-option-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .update-option-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .update-option-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        
+        /* 导出选项 */
+        .export-section {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+        
+        .export-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .export-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .export-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .export-btn:hover {
+            background: var(--bg-elevated);
+            border-color: var(--accent-primary);
+        }
+        
+        .export-icon {
+            font-size: 20px;
+        }
+        
+        .export-info {
+            flex: 1;
+        }
+        
+        .export-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .export-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        /* Mermaid 预览 */
+        .mermaid-preview {
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .mermaid-preview .keyword {
+            color: var(--accent-primary);
+        }
+        
+        .mermaid-preview .string {
+            color: var(--accent-success);
+        }
+        
+        /* 节点编辑模态框 */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-overlay.visible {
+            display: flex;
+        }
+        
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .modal-close:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        .modal-content {
+            padding: 24px;
+            overflow-y: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .modal-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        
+        /* SVG 节点样式 */
+        .node-circle {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .node-circle:hover {
+            filter: brightness(1.2);
+        }
+        
+        .node-label {
+            font-size: 11px;
+            fill: var(--text-secondary);
+            pointer-events: none;
+        }
+        
+        .edge-line {
+            stroke: var(--border-default);
+            stroke-width: 1.5;
+        }
+        
+        .node-highlighted .node-circle {
+            stroke: var(--accent-primary);
+            stroke-width: 3px;
+        }
+        
+        .node-dimmed {
+            opacity: 0.2;
+        }
+        
+        .edge-dimmed {
+            opacity: 0.1;
+        }
+        
+        /* 添加节点按钮 */
+        .add-node-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-lg);
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+        }
+        
+        .add-node-btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* 知识库选择器样式 - 融合样式 */
+        .kb-selector-combined {
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition-fast);
+        }
+        
+        .kb-selector-combined:hover {
+            border-color: var(--accent-primary);
+        }
+        
+        .kb-selector-combined:focus-within {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .kb-prefix {
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-elevated);
+            border-right: 1px solid var(--border-default);
+            white-space: nowrap;
+        }
+        
+        .kb-select-inline {
+            padding: 8px 36px 8px 12px;
+            background: transparent;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            min-width: 140px;
+        }
+        
+        .kb-select-inline:focus {
+            outline: none;
+        }
+        
+        .kb-select-inline option {
+            padding: 10px;
+            font-weight: 500;
+        }
+        
+        /* 导出下拉菜单样式 */
+        .export-dropdown {
+            position: relative;
+        }
+        
+        .export-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            width: 240px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            display: none;
+            overflow: hidden;
+        }
+        
+        .export-dropdown-menu.visible {
+            display: block;
+        }
+        
+        .export-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .export-dropdown-item:hover {
+            background: var(--bg-tertiary);
+        }
+        
+        .export-dropdown-icon {
+            font-size: 20px;
+        }
+        
+        .export-dropdown-info {
+            flex: 1;
+        }
+        
+        .export-dropdown-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .export-dropdown-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        /* 节点详情面板 - 链路追踪样式 */
+        .path-section {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-top: 16px;
+        }
+        
+        .path-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .path-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .path-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .path-item:hover {
+            border-color: var(--accent-primary);
+        }
+        
+        .path-item.active {
+            border-color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+        
+        .path-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .path-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .path-badge {
+            padding: 2px 8px;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .path-nodes {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        
+        .path-node {
+            padding: 4px 8px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+        
+        .path-node.current {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .path-arrow {
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+        
+        .path-function {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        /* 节点定义样式 */
+        .node-definition {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+        
+        .node-definition-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .node-definition-content {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* 导出预览模态框 */
+        .export-preview {
+            background: #1e1e2e;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: 16px;
+            max-height: 300px;
+            overflow: auto;
+        }
+        
+        .export-preview pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #cdd6f4;
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        
+        .export-preview .keyword {
+            color: #cba6f7;
+        }
+        
+        .export-preview .string {
+            color: #a6e3a1;
+        }
+        
+        .export-preview .property {
+            color: #89b4fa;
+        }
+        
+        .export-preview .number {
+            color: #fab387;
+        }
+        
+        /* 当前知识库指示器 */
+        .current-kb-indicator {
+            position: absolute;
+            top: 72px;
+            left: 20px;
+            padding: 8px 14px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .current-kb-indicator .kb-name {
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+        
+        /* 节点选中状态动画 */
+        .node-circle {
+            transition: all 0.2s ease;
+        }
+        
+        .node-circle:hover {
+            filter: brightness(1.15);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="index.html" class="nav-back">
+                <span>←</span>
+                <span>返回</span>
+            </a>
+            <span class="nav-title">🔗 知识图谱与SOP管理</span>
+            <!-- 数据导入选择器 -->
+            <div class="kb-selector-combined">
+                <span class="kb-prefix">📥 数据导入:</span>
+                <select id="kbSelect" class="kb-select-inline" onchange="switchKnowledgeBase(this.value)">
+                    <option value="customer-payment">客服-支付</option>
+                    <option value="customer-withdraw">客服-提现</option>
+                    <option value="customer-ads">客服-广告</option>
+                    <option value="viphost">VIPHost</option>
+                    <option value="product-faq">产品FAQ</option>
+                    <option value="tech-support">技术支持</option>
+                </select>
+            </div>
+        </div>
+        <div class="nav-right">
+            <!-- 导出下拉菜单 -->
+            <div class="export-dropdown">
+                <button class="btn btn-secondary" onclick="toggleExportDropdown()">
+                    <span>📤</span>
+                    <span>导出数据</span>
+                    <span style="font-size: 10px;">▼</span>
+                </button>
+                <div class="export-dropdown-menu" id="exportDropdown">
+                    <div class="export-dropdown-item" onclick="exportGraph('mermaid')">
+                        <span class="export-dropdown-icon">📊</span>
+                        <div class="export-dropdown-info">
+                            <div class="export-dropdown-name">Mermaid 格式</div>
+                            <div class="export-dropdown-desc">导出为流程图代码</div>
+                        </div>
+                    </div>
+                    <div class="export-dropdown-item" onclick="exportGraph('json')">
+                        <span class="export-dropdown-icon">📦</span>
+                        <div class="export-dropdown-info">
+                            <div class="export-dropdown-name">JSON 格式</div>
+                            <div class="export-dropdown-desc">完整图谱数据结构</div>
+                        </div>
+                    </div>
+                    <div class="export-dropdown-item" onclick="exportGraph('dag')">
+                        <span class="export-dropdown-icon">🔀</span>
+                        <div class="export-dropdown-info">
+                            <div class="export-dropdown-name">DAG 格式</div>
+                            <div class="export-dropdown-desc">有向无环图格式</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="main-container">
+        <!-- 图谱画布区域 -->
+        <div class="graph-area">
+            <!-- 工具栏 -->
+            <div class="graph-toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input type="text" placeholder="搜索实体节点..." />
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 当前知识库指示器 -->
+            <div class="current-kb-indicator">
+                <span>📚</span>
+                <span>当前知识库:</span>
+                <span class="kb-name" id="currentKBName">客服-支付</span>
+            </div>
+            
+            <!-- 图谱画布 -->
+            <div class="graph-canvas">
+                <svg id="graphContainer" width="100%" height="100%">
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#3f3f46"/>
+                        </marker>
+                    </defs>
+                    <g id="graphContent"></g>
+                </svg>
+            </div>
+            
+            <!-- 添加节点按钮 -->
+            <button class="add-node-btn" onclick="showNodeModal()">
+                <span>+</span>
+                <span>添加节点</span>
+            </button>
+            
+            <!-- 统计面板 -->
+            <div class="graph-stats">
+                <div class="stat-item">
+                    <span class="stat-label">节点</span>
+                    <span class="stat-value">24</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">边</span>
+                    <span class="stat-value">42</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">SOP</span>
+                    <span class="stat-value">5</span>
+                </div>
+            </div>
+            
+            <!-- 图例 -->
+            <div class="legend-panel">
+                <div class="legend-title">实体类型</div>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: var(--node-concept)"></div>
+                        <span>概念</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: var(--node-document)"></div>
+                        <span>文档</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: var(--node-sop)"></div>
+                        <span>SOP</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: var(--node-event)"></div>
+                        <span>事件</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 缩放控制 -->
+            <div class="zoom-controls">
+                <button class="zoom-btn" onclick="zoomIn()">+</button>
+                <button class="zoom-btn" onclick="zoomOut()">−</button>
+                <button class="zoom-btn" onclick="resetZoom()">⌖</button>
+            </div>
+        </div>
+        
+        <!-- 右侧面板 -->
+        <div class="side-panel">
+            <div class="panel-tabs">
+                <button class="panel-tab active">节点详情</button>
+            </div>
+            
+            <!-- 节点详情 -->
+            <div class="panel-content" id="detail-panel">
+                <div class="node-card">
+                    <div class="node-header">
+                        <div class="node-icon" style="background: var(--node-concept)">📄</div>
+                        <div class="node-info">
+                            <div class="node-name" id="selectedNodeName">提现流程</div>
+                            <div class="node-type">
+                                <span class="badge" id="selectedNodeType">概念</span>
+                                <span style="margin-left: 8px;">关联度: <span id="selectedNodeDegree">8</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="node-actions">
+                        <button class="node-action-btn" onclick="showNodeModal()">✏️ 编辑</button>
+                        <button class="node-action-btn">🔗 添加关联</button>
+                        <button class="node-action-btn">🗑️</button>
+                    </div>
+                </div>
+                
+                <!-- 节点定义 -->
+                <div class="node-definition" id="nodeDefinition">
+                    <div class="node-definition-title">
+                        <span>📖</span>
+                        节点定义
+                    </div>
+                    <div class="node-definition-content" id="nodeDefinitionContent">
+                        提现流程是指用户将账户余额转换为现金并提取到个人银行卡的完整操作过程。包含身份验证、金额校验、银行卡验证、风控审核等关键步骤，是资金流出的核心业务流程。
+                    </div>
+                </div>
+                
+                <div class="property-section">
+                    <div class="property-title">属性信息 (可编辑)</div>
+                    <div class="property-item">
+                        <span class="property-key">entity_id</span>
+                        <span class="property-value" id="selectedNodeId">withdraw_process_001</span>
+                    </div>
+                    <div class="property-item">
+                        <span class="property-key">名称</span>
+                        <input type="text" class="property-value editable" id="editNodeName" value="提现流程" />
+                    </div>
+                    <div class="property-item">
+                        <span class="property-key">描述</span>
+                        <input type="text" class="property-value editable" id="editNodeDesc" value="用户提现的完整流程说明" />
+                    </div>
+                    <div class="property-item">
+                        <span class="property-key">来源文档</span>
+                        <span class="property-value">提现操作指南.pdf</span>
+                    </div>
+                    <div class="property-item">
+                        <span class="property-key">所属知识库</span>
+                        <span class="property-value" id="selectedNodeKB">客服-提现</span>
+                    </div>
+                    <div class="property-item">
+                        <span class="property-key">创建时间</span>
+                        <span class="property-value">2026-01-27</span>
+                    </div>
+                </div>
+                
+                <!-- 链路追踪 -->
+                <div class="path-section">
+                    <div class="path-title">
+                        <span>🔗</span>
+                        所在链路 (<span id="pathCount">3</span>条)
+                    </div>
+                    <div class="path-list" id="pathList">
+                        <div class="path-item active" onclick="highlightPath(0)">
+                            <div class="path-header">
+                                <span class="path-name">完整提现流程</span>
+                                <span class="path-badge">主链路</span>
+                            </div>
+                            <div class="path-nodes">
+                                <span class="path-node">用户发起</span>
+                                <span class="path-arrow">→</span>
+                                <span class="path-node current">提现流程</span>
+                                <span class="path-arrow">→</span>
+                                <span class="path-node">身份验证</span>
+                                <span class="path-arrow">→</span>
+                                <span class="path-node">金额校验</span>
+                                <span class="path-arrow">→</span>
+                                <span class="path-node">打款完成</span>
+                            </div>
+                            <div class="path-function">
+                                <strong>功能说明：</strong>处理用户从申请到到账的完整提现业务流程
+                            </div>
+                        </div>
+                        <div class="path-item" onclick="highlightPath(1)">
+                            <div class="path-header">
+                                <span class="path-name">提现失败处理</span>
+                                <span class="path-badge" style="background: var(--accent-warning);">分支</span>
+                            </div>
+                            <div class="path-nodes">
+                                <span class="path-node current">提现流程</span>
+                                <span class="path-arrow">→</span>
+                                <span class="path-node">提现失败</span>
+                                <span class="path-arrow">→</span>
+                                <span class="path-node">失败处理SOP</span>
+                                <span class="path-arrow">→</span>
+                                <span class="path-node">用户通知</span>
+                            </div>
+                            <div class="path-function">
+                                <strong>功能说明：</strong>处理提现失败场景，包含错误诊断和用户补救措施
+                            </div>
+                        </div>
+                        <div class="path-item" onclick="highlightPath(2)">
+                            <div class="path-header">
+                                <span class="path-name">前置条件链路</span>
+                                <span class="path-badge" style="background: var(--accent-info);">依赖</span>
+                            </div>
+                            <div class="path-nodes">
+                                <span class="path-node">银行卡绑定</span>
+                                <span class="path-arrow">→</span>
+                                <span class="path-node current">提现流程</span>
+                            </div>
+                            <div class="path-function">
+                                <strong>功能说明：</strong>用户需完成银行卡绑定后才能进行提现操作
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="property-section">
+                    <div class="property-title">关联实体 (8)</div>
+                    <div class="relation-list">
+                        <div class="relation-item" onclick="selectNode('apply_sop')">
+                            <div class="relation-icon" style="background: var(--node-sop)">📋</div>
+                            <div class="relation-info">
+                                <div class="relation-name">提现申请SOP</div>
+                                <div class="relation-type">has_sop → 关联SOP</div>
+                            </div>
+                        </div>
+                        <div class="relation-item" onclick="selectNode('bank_bind')">
+                            <div class="relation-icon" style="background: var(--node-concept)">💳</div>
+                            <div class="relation-info">
+                                <div class="relation-name">银行卡绑定</div>
+                                <div class="relation-type">requires → 前置条件</div>
+                            </div>
+                        </div>
+                        <div class="relation-item" onclick="selectNode('withdraw_fail')">
+                            <div class="relation-icon" style="background: var(--node-event)">⚠️</div>
+                            <div class="relation-info">
+                                <div class="relation-name">提现失败</div>
+                                <div class="relation-type">may_cause → 可能导致</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- 节点编辑模态框 -->
+    <div class="modal-overlay" id="nodeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">✏️ 编辑节点</h3>
+                <button class="modal-close" onclick="hideNodeModal()">✕</button>
+            </div>
+            <div class="modal-content">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">节点名称</label>
+                        <input type="text" class="form-input" value="提现流程" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">节点类型</label>
+                        <select class="form-input">
+                            <option>概念</option>
+                            <option>文档</option>
+                            <option>SOP</option>
+                            <option>事件</option>
+                            <option>人物</option>
+                            <option>组织</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">描述</label>
+                    <textarea class="form-input form-textarea">用户提现的完整流程说明，包含申请、验证、打款等环节</textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">关联文档</label>
+                    <select class="form-input">
+                        <option>提现操作指南.pdf</option>
+                        <option>常见问题FAQ.md</option>
+                        <option>银行限额一览表.xlsx</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">自定义属性</label>
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <input type="text" class="form-input" placeholder="属性名" style="width: 40%;" />
+                        <input type="text" class="form-input" placeholder="属性值" style="flex: 1;" />
+                        <button class="btn btn-secondary" style="padding: 10px;">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="hideNodeModal()">取消</button>
+                <button class="btn btn-primary">保存修改</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 各知识库的图谱数据
+        const knowledgeBases = {
+            'customer-payment': {
+                name: '客服-支付',
+                nodes: [
+                    // 主场景节点
+                    { id: 'recharge_scene', name: '充值场景', type: 'concept', definition: '客服处理用户充值相关问题的完整业务场景，包含规则咨询、充值查询、充值退款、无法充值、发起充值未到账等核心模块。' },
+                    { id: 'rule_consult', name: '规则咨询', type: 'concept', definition: '用户咨询充值相关规则，客服提供话术回复后结束流程。' },
+                    { id: 'recharge_query', name: '充值查询', type: 'concept', definition: '用户查询充值订单状态，包含充值订单定位、充值详情查询、Deposit ID查询等子流程。' },
+                    { id: 'recharge_refund', name: '充值退款', type: 'concept', definition: '用户申请充值退款的处理流程，需根据退款原因进行预审和处理。' },
+                    { id: 'cannot_recharge', name: '无法充值', type: 'event', definition: '用户无法发起充值的问题处理，需判断卡支付是否消失、账号是否封禁等情况。' },
+                    { id: 'recharge_not_arrive', name: '发起充值未到账', type: 'event', definition: '用户发起充值后资金未到账的问题处理，需根据支付状态进行分类处理。' },
+                    
+                    // 充值查询子节点
+                    { id: 'order_locate', name: '充值订单定位', type: 'event', definition: '客服在AWP系统中定位用户的充值订单。' },
+                    { id: 'detail_query', name: '充值详情查询', type: 'event', definition: '查询充值订单的详细信息，包括支付状态、金额、时间等。' },
+                    { id: 'deposit_id_query', name: 'Deposit ID查询', type: 'event', definition: '通过Deposit ID查询充值记录和状态。' },
+                    
+                    // 无法充值子流程
+                    { id: 'card_payment_gone', name: '卡支付入口消失', type: 'event', definition: '用户界面中卡支付选项消失的问题，需参考卡支付消失专项流程处理。' },
+                    { id: 'account_banned', name: '账号充值封禁', type: 'event', definition: '用户账号因风控原因被封禁充值功能，需判断封禁原因进行处理。' },
+                    { id: 'player_request_ban', name: '玩家主动申请封禁', type: 'event', definition: '用户主动申请封禁充值功能的情况处理。' },
+                    { id: 'dispute_ban', name: 'Dispute原因封禁', type: 'event', definition: '因用户发起dispute导致充值功能被封禁，需进行Unban Request流程。' },
+                    { id: 'unban_request', name: 'Unban Request', type: 'sop', definition: '解除充值封禁的申请流程，需用户承诺不再发起dispute并提交审核。' },
+                    
+                    // 充值未到账子流程
+                    { id: 'payment_processing', name: '支付中', type: 'event', definition: '订单状态为processing，建议用户等待或更换支付方式。' },
+                    { id: 'payment_failed', name: '支付失败', type: 'event', definition: '订单支付失败，需查看错误码并结合tips reply提供解决方案。' },
+                    { id: 'payment_canceled', name: '系统取消', type: 'event', definition: '订单被系统取消，需根据支付方式（电子钱包/卡支付）进行不同处理。' },
+                    { id: 'payment_success', name: '支付成功', type: 'event', definition: '订单支付成功但未到账，需查询支付订单并进行话术回复。' },
+                    
+                    // 退款相关节点
+                    { id: 'refund_reason', name: '退款原因判断', type: 'event', definition: '客服判断用户退款原因，包括对局问题、产品不满、KYC失败、账号封禁等多种情况。' },
+                    { id: 'refund_precheck', name: '退款预审', type: 'event', definition: '根据退款原因进行预审判断，决定是否可以提交退款申请。' },
+                    { id: 'refund_submit', name: '提交退款申请', type: 'sop', definition: '预审通过后提交退款申请的标准流程。' },
+                    { id: 'refund_reject', name: '拒绝退款', type: 'event', definition: '不符合退款条件时拒绝用户退款请求，可引导用户坚持退款时上报。' },
+                    
+                    // 原子性事实 - 订单&充值
+                    { id: 'fact_order_status', name: '订单支付状态', type: 'concept', definition: '订单的支付状态事实，包括processing、success、failed、canceled四种状态。' },
+                    { id: 'fact_payment_method', name: '支付方式', type: 'concept', definition: '用户使用的支付方式事实，包括卡支付、电子钱包等。' },
+                    { id: 'fact_error_code', name: '支付错误码', type: 'concept', definition: '支付失败时的错误码信息，用于诊断失败原因。' },
+                    
+                    // 原子性事实 - 账号&身份
+                    { id: 'fact_account_banned', name: '账号封禁状态', type: 'concept', definition: '用户账号是否被封禁的事实，以及封禁原因类型。' },
+                    { id: 'fact_identity_verify', name: '身份核验状态', type: 'concept', definition: '用户身份核验是否通过的事实。' },
+                    { id: 'fact_age_verify', name: '年龄验证状态', type: 'concept', definition: '用户年龄验证是否完成的事实。' },
+                    
+                    // 原子性事实 - 风险&异常
+                    { id: 'fact_dispute', name: 'Dispute行为', type: 'concept', definition: '用户是否存在dispute行为及dispute原因的事实。' },
+                    { id: 'fact_multi_udid', name: '多UDID检测', type: 'concept', definition: '用户是否存在多个UDID的风险事实。' },
+                    { id: 'fact_location_change', name: '登录地址变化', type: 'concept', definition: '用户登录地址在充值前后是否发生变化的事实。' },
+                    
+                    // 系统/工具
+                    { id: 'tool_awp', name: 'AWP系统', type: 'document', definition: '客服使用的订单查询和管理系统，可查询充值记录和订单状态。' },
+                    { id: 'tool_tips_reply', name: 'Tips Reply', type: 'document', definition: '客服话术回复模板库，提供标准化的回复话术。' },
+                    { id: 'tool_upgrade_form', name: '客服统一升级表格', type: 'document', definition: '问题升级时填写的标准表格，用于上报组长或产品组。' },
+                    
+                    // SOP流程
+                    { id: 'sop_card_gone', name: '卡支付消失处理SOP', type: 'sop', definition: '处理卡支付入口消失问题的标准操作流程。' },
+                    { id: 'sop_refund', name: '退款处理SOP', type: 'sop', definition: '处理用户退款请求的标准操作流程，包含各类退款原因的处理方式。' },
+                    { id: 'sop_escalate', name: '问题升级SOP', type: 'sop', definition: '问题需要升级时的标准操作流程，包括上报组长、填写升级表格等步骤。' }
+                ],
+                edges: [
+                    // 主场景关联
+                    { source: 'recharge_scene', target: 'rule_consult', type: 'includes' },
+                    { source: 'recharge_scene', target: 'recharge_query', type: 'includes' },
+                    { source: 'recharge_scene', target: 'recharge_refund', type: 'includes' },
+                    { source: 'recharge_scene', target: 'cannot_recharge', type: 'includes' },
+                    { source: 'recharge_scene', target: 'recharge_not_arrive', type: 'includes' },
+                    
+                    // 充值查询子流程
+                    { source: 'recharge_query', target: 'order_locate', type: 'includes' },
+                    { source: 'recharge_query', target: 'detail_query', type: 'includes' },
+                    { source: 'recharge_query', target: 'deposit_id_query', type: 'includes' },
+                    { source: 'order_locate', target: 'tool_awp', type: 'uses' },
+                    
+                    // 无法充值流程
+                    { source: 'cannot_recharge', target: 'card_payment_gone', type: 'may_cause' },
+                    { source: 'cannot_recharge', target: 'account_banned', type: 'may_cause' },
+                    { source: 'card_payment_gone', target: 'sop_card_gone', type: 'handled_by' },
+                    { source: 'account_banned', target: 'player_request_ban', type: 'caused_by' },
+                    { source: 'account_banned', target: 'dispute_ban', type: 'caused_by' },
+                    { source: 'dispute_ban', target: 'unban_request', type: 'requires' },
+                    
+                    // 充值未到账流程
+                    { source: 'recharge_not_arrive', target: 'payment_processing', type: 'status' },
+                    { source: 'recharge_not_arrive', target: 'payment_failed', type: 'status' },
+                    { source: 'recharge_not_arrive', target: 'payment_canceled', type: 'status' },
+                    { source: 'recharge_not_arrive', target: 'payment_success', type: 'status' },
+                    { source: 'payment_failed', target: 'fact_error_code', type: 'checks' },
+                    { source: 'payment_failed', target: 'tool_tips_reply', type: 'uses' },
+                    
+                    // 退款流程
+                    { source: 'recharge_refund', target: 'refund_reason', type: 'starts_with' },
+                    { source: 'refund_reason', target: 'refund_precheck', type: 'followed_by' },
+                    { source: 'refund_precheck', target: 'refund_submit', type: 'if_pass' },
+                    { source: 'refund_precheck', target: 'refund_reject', type: 'if_fail' },
+                    { source: 'recharge_refund', target: 'sop_refund', type: 'has_sop' },
+                    
+                    // 事实关联
+                    { source: 'fact_order_status', target: 'recharge_query', type: 'informs' },
+                    { source: 'fact_payment_method', target: 'recharge_not_arrive', type: 'informs' },
+                    { source: 'fact_account_banned', target: 'cannot_recharge', type: 'informs' },
+                    { source: 'fact_dispute', target: 'dispute_ban', type: 'informs' },
+                    
+                    // 工具关联
+                    { source: 'tool_awp', target: 'recharge_query', type: 'supports' },
+                    { source: 'tool_tips_reply', target: 'rule_consult', type: 'supports' },
+                    { source: 'tool_upgrade_form', target: 'sop_escalate', type: 'used_in' }
+                ],
+                paths: [
+                    { name: '充值查询主流程', type: '主链路', nodes: ['充值场景', '充值查询', '充值订单定位', 'AWP系统', '充值详情查询', '客服话术回复'], function: '处理用户充值订单查询请求，通过AWP系统定位订单并提供详情' },
+                    { name: '无法充值-卡支付消失', type: '分支', nodes: ['无法充值', '卡支付入口消失', '卡支付消失处理SOP', '客服话术回复'], function: '处理用户卡支付入口消失导致无法充值的问题' },
+                    { name: '无法充值-Dispute封禁解除', type: '分支', nodes: ['无法充值', '账号充值封禁', 'Dispute原因封禁', 'Unban Request', '审核通过', '客服话术回复'], function: '处理因Dispute导致账号封禁的解封流程' },
+                    { name: '充值未到账-支付失败处理', type: '分支', nodes: ['发起充值未到账', '支付失败', '支付错误码', 'Tips Reply', '客服话术回复'], function: '处理充值支付失败的问题，根据错误码提供解决方案' },
+                    { name: '退款申请流程', type: '主链路', nodes: ['充值退款', '退款原因判断', '退款预审', '提交退款申请', '告知用户'], function: '处理用户退款请求的完整流程' },
+                    { name: '退款拒绝-用户坚持', type: '分支', nodes: ['退款预审', '拒绝退款', '用户坚持退款', '客服信息上报', '问题升级SOP'], function: '处理退款被拒绝但用户坚持的情况' }
+                ]
+            },
+            'customer-withdraw': {
+                name: '客服-提现',
+                nodes: [
+                    { id: 'withdraw', name: '提现流程', type: 'concept', definition: '提现流程是指用户将账户余额转换为现金并提取到个人银行卡的完整操作过程。包含身份验证、金额校验、银行卡验证、风控审核等关键步骤，是资金流出的核心业务流程。' },
+                    { id: 'apply_sop', name: '提现申请SOP', type: 'sop', definition: '标准化的提现申请处理流程，规范客服人员处理用户提现请求的每个步骤和注意事项。' },
+                    { id: 'fail_sop', name: '提现失败处理SOP', type: 'sop', definition: '处理提现失败场景的标准操作流程，包含常见错误代码解读和用户安抚话术。' },
+                    { id: 'bank_bind', name: '银行卡绑定', type: 'concept', definition: '用户绑定银行卡的操作，是提现的前置必要条件，需验证持卡人信息与账户一致。' },
+                    { id: 'verify', name: '身份验证', type: 'event', definition: '提现过程中的身份核实步骤，包括密码验证、短信验证码、人脸识别等多因素认证。' },
+                    { id: 'amount_check', name: '金额校验', type: 'event', definition: '验证用户提现金额是否符合限额要求，以及账户余额是否充足。' },
+                    { id: 'withdraw_fail', name: '提现失败', type: 'event', definition: '提现过程中出现的异常情况，包括银行卡问题、风控拦截、系统故障等原因。' },
+                    { id: 'doc_guide', name: '提现操作指南', type: 'document', definition: '面向用户的提现操作说明文档，包含图文教程和常见问题解答。' },
+                    { id: 'doc_faq', name: '常见问题FAQ', type: 'document', definition: '提现相关的常见问题合集，收录用户高频咨询问题及标准答案。' },
+                    { id: 't1_arrival', name: 'T+1到账', type: 'concept', definition: '普通提现方式，资金在申请后次日到账，无额外手续费。' },
+                    { id: 'realtime', name: '实时到账', type: 'concept', definition: '快速提现方式，资金实时到账，可能收取少量手续费。' },
+                    { id: 'limit', name: '提现限额', type: 'concept', definition: '单笔和每日提现金额上限规定，根据用户等级和认证状态有所不同。' }
+                ],
+                edges: [
+                    { source: 'withdraw', target: 'apply_sop', type: 'has_sop' },
+                    { source: 'withdraw', target: 'bank_bind', type: 'requires' },
+                    { source: 'withdraw', target: 'verify', type: 'includes' },
+                    { source: 'withdraw', target: 'amount_check', type: 'includes' },
+                    { source: 'withdraw', target: 'withdraw_fail', type: 'may_cause' },
+                    { source: 'withdraw_fail', target: 'fail_sop', type: 'handled_by' },
+                    { source: 'withdraw', target: 'doc_guide', type: 'documented_in' },
+                    { source: 'withdraw', target: 't1_arrival', type: 'option' },
+                    { source: 'withdraw', target: 'realtime', type: 'option' },
+                    { source: 'withdraw', target: 'limit', type: 'constrained_by' }
+                ],
+                paths: [
+                    { name: '完整提现流程', type: '主链路', nodes: ['用户发起', '提现流程', '身份验证', '金额校验', '打款完成'], function: '处理用户从申请到到账的完整提现业务流程' },
+                    { name: '提现失败处理', type: '分支', nodes: ['提现流程', '提现失败', '失败处理SOP', '用户通知'], function: '处理提现失败场景，包含错误诊断和用户补救措施' },
+                    { name: '前置条件链路', type: '依赖', nodes: ['银行卡绑定', '提现流程'], function: '用户需完成银行卡绑定后才能进行提现操作' }
+                ]
+            },
+            'customer-ads': {
+                name: '客服-广告',
+                nodes: [
+                    { id: 'ad_create', name: '广告创建', type: 'concept', definition: '广告主创建广告投放计划的完整流程，包括素材上传、定向设置、预算配置等。' },
+                    { id: 'ad_review', name: '广告审核', type: 'event', definition: '广告素材和内容的合规审核流程，确保广告符合平台政策和法规要求。' },
+                    { id: 'ad_deliver', name: '广告投放', type: 'event', definition: '通过审核的广告进入投放状态，按照设定规则展示给目标用户。' },
+                    { id: 'ad_report', name: '数据报表', type: 'document', definition: '广告投放效果数据统计报表，包含曝光、点击、转化等核心指标。' },
+                    { id: 'ad_sop', name: '广告投放SOP', type: 'sop', definition: '广告投放操作的标准流程，指导客服协助广告主完成投放设置。' },
+                    { id: 'ad_policy', name: '广告政策', type: 'document', definition: '平台广告投放规范和限制条款，明确禁止的内容类型和合规要求。' },
+                    { id: 'ad_account', name: '广告账户', type: 'concept', definition: '广告主的投放账户，管理预算、资质和投放权限。' },
+                    { id: 'ad_target', name: '定向策略', type: 'concept', definition: '广告投放的人群定向配置，包括地域、年龄、兴趣等维度。' }
+                ],
+                edges: [
+                    { source: 'ad_create', target: 'ad_review', type: 'followed_by' },
+                    { source: 'ad_review', target: 'ad_deliver', type: 'leads_to' },
+                    { source: 'ad_deliver', target: 'ad_report', type: 'generates' },
+                    { source: 'ad_create', target: 'ad_sop', type: 'has_sop' },
+                    { source: 'ad_create', target: 'ad_policy', type: 'constrained_by' },
+                    { source: 'ad_account', target: 'ad_create', type: 'enables' },
+                    { source: 'ad_create', target: 'ad_target', type: 'includes' }
+                ],
+                paths: [
+                    { name: '广告投放主流程', type: '主链路', nodes: ['广告账户', '广告创建', '广告审核', '广告投放', '数据报表'], function: '完整的广告从创建到投放并产生效果数据的流程' },
+                    { name: '合规审核链路', type: '分支', nodes: ['广告创建', '广告政策', '广告审核'], function: '确保广告内容符合平台规范的审核流程' }
+                ]
+            },
+            'viphost': {
+                name: 'VIPHost',
+                nodes: [
+                    { id: 'vip_apply', name: 'VIP申请', type: 'concept', definition: '主播申请成为VIP主播的流程，需要满足一定的直播时长和粉丝数要求。' },
+                    { id: 'vip_review', name: '资质审核', type: 'event', definition: '对VIP主播申请进行资质审核，包括实名认证和内容质量评估。' },
+                    { id: 'vip_benefit', name: 'VIP权益', type: 'concept', definition: 'VIP主播享有的专属权益，包括流量扶持、专属标识、优先推荐等。' },
+                    { id: 'vip_task', name: '任务中心', type: 'concept', definition: 'VIP主播任务系统，完成任务可获取额外奖励和积分。' },
+                    { id: 'vip_income', name: '收益结算', type: 'concept', definition: 'VIP主播的收益计算和结算规则，包含分成比例和结算周期。' },
+                    { id: 'vip_sop', name: 'VIP服务SOP', type: 'sop', definition: 'VIP主播专属客服服务流程，提供优先响应和专人对接。' },
+                    { id: 'vip_guide', name: '主播手册', type: 'document', definition: 'VIP主播运营指南，包含直播技巧和平台规则说明。' }
+                ],
+                edges: [
+                    { source: 'vip_apply', target: 'vip_review', type: 'requires' },
+                    { source: 'vip_review', target: 'vip_benefit', type: 'grants' },
+                    { source: 'vip_benefit', target: 'vip_task', type: 'includes' },
+                    { source: 'vip_benefit', target: 'vip_income', type: 'includes' },
+                    { source: 'vip_apply', target: 'vip_sop', type: 'has_sop' },
+                    { source: 'vip_apply', target: 'vip_guide', type: 'documented_in' }
+                ],
+                paths: [
+                    { name: 'VIP主播入驻流程', type: '主链路', nodes: ['VIP申请', '资质审核', 'VIP权益', '任务中心'], function: '主播申请并成为VIP的完整入驻流程' },
+                    { name: '收益管理链路', type: '分支', nodes: ['VIP权益', '收益结算'], function: 'VIP主播收益计算和提现流程' }
+                ]
+            },
+            'product-faq': {
+                name: '产品FAQ',
+                nodes: [
+                    { id: 'faq_account', name: '账户问题', type: 'concept', definition: '与用户账户相关的常见问题集合，包括注册、登录、密码重置等。' },
+                    { id: 'faq_payment', name: '支付问题', type: 'concept', definition: '支付相关的常见问题，包括支付失败、退款、发票等。' },
+                    { id: 'faq_product', name: '产品使用', type: 'concept', definition: '产品功能使用相关问题，帮助用户了解和使用各项功能。' },
+                    { id: 'faq_doc', name: '帮助文档', type: 'document', definition: '用户自助帮助文档库，包含图文教程和视频教程。' },
+                    { id: 'faq_sop', name: 'FAQ处理SOP', type: 'sop', definition: '客服处理用户常见问题的标准话术和处理流程。' }
+                ],
+                edges: [
+                    { source: 'faq_account', target: 'faq_sop', type: 'has_sop' },
+                    { source: 'faq_payment', target: 'faq_sop', type: 'has_sop' },
+                    { source: 'faq_product', target: 'faq_sop', type: 'has_sop' },
+                    { source: 'faq_account', target: 'faq_doc', type: 'documented_in' },
+                    { source: 'faq_payment', target: 'faq_doc', type: 'documented_in' }
+                ],
+                paths: [
+                    { name: 'FAQ处理主流程', type: '主链路', nodes: ['用户咨询', '问题分类', 'FAQ匹配', '解答用户'], function: '标准化的FAQ问题识别和解答流程' }
+                ]
+            },
+            'tech-support': {
+                name: '技术支持',
+                nodes: [
+                    { id: 'tech_bug', name: 'Bug报告', type: 'event', definition: '用户或测试人员提交的系统缺陷报告，需要技术团队排查和修复。' },
+                    { id: 'tech_api', name: 'API问题', type: 'concept', definition: '开发者在对接API过程中遇到的技术问题，包括接口调用和数据格式问题。' },
+                    { id: 'tech_perf', name: '性能问题', type: 'event', definition: '系统运行缓慢或卡顿等性能相关问题，需要性能排查和优化。' },
+                    { id: 'tech_doc', name: '技术文档', type: 'document', definition: 'API接口文档、SDK使用指南等技术开发文档。' },
+                    { id: 'tech_sop', name: '技术支持SOP', type: 'sop', definition: '技术问题处理的标准流程，包括问题定级、排查步骤和升级机制。' },
+                    { id: 'tech_escalate', name: '问题升级', type: 'event', definition: '一线客服无法解决的技术问题升级到技术团队处理。' }
+                ],
+                edges: [
+                    { source: 'tech_bug', target: 'tech_sop', type: 'has_sop' },
+                    { source: 'tech_api', target: 'tech_doc', type: 'documented_in' },
+                    { source: 'tech_bug', target: 'tech_escalate', type: 'may_require' },
+                    { source: 'tech_perf', target: 'tech_escalate', type: 'may_require' },
+                    { source: 'tech_api', target: 'tech_sop', type: 'has_sop' }
+                ],
+                paths: [
+                    { name: '技术问题处理流程', type: '主链路', nodes: ['问题提交', 'Bug报告', '技术支持SOP', '问题解决'], function: '技术问题从提交到解决的完整处理流程' },
+                    { name: '问题升级流程', type: '分支', nodes: ['Bug报告', '问题升级', '技术团队处理'], function: '复杂技术问题的升级处理机制' }
+                ]
+            }
+        };
+        
+        // 当前选中的知识库
+        let currentKB = 'customer-payment';
+        let graphData = knowledgeBases[currentKB];
+        let selectedNode = null;
+        
+        const typeColors = {
+            'concept': '#a78bfa',
+            'sop': '#22c55e',
+            'document': '#f472b6',
+            'event': '#96CEB4'
+        };
+        
+        let currentScale = 1;
+        let currentTranslate = { x: 0, y: 0 };
+        let nodePositions = {};
+        
+        function initGraph() {
+            const container = document.getElementById('graphContainer');
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            
+            graphData.nodes.forEach((node, i) => {
+                const angle = (i / graphData.nodes.length) * 2 * Math.PI;
+                const radius = Math.min(width, height) * 0.3;
+                nodePositions[node.id] = {
+                    x: width / 2 + radius * Math.cos(angle) + (Math.random() - 0.5) * 80,
+                    y: height / 2 + radius * Math.sin(angle) + (Math.random() - 0.5) * 80
+                };
+            });
+            
+            renderGraph();
+        }
+        
+        function renderGraph() {
+            const content = document.getElementById('graphContent');
+            content.innerHTML = '';
+            
+            // 绘制边
+            const edgesGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            edgesGroup.setAttribute('id', 'edgesGroup');
+            graphData.edges.forEach((edge, index) => {
+                const source = nodePositions[edge.source];
+                const target = nodePositions[edge.target];
+                if (!source || !target) return;
+                
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', source.x);
+                line.setAttribute('y1', source.y);
+                line.setAttribute('x2', target.x);
+                line.setAttribute('y2', target.y);
+                line.setAttribute('class', 'edge-line');
+                line.setAttribute('id', `edge-${edge.source}-${edge.target}`);
+                line.setAttribute('marker-end', 'url(#arrowhead)');
+                edgesGroup.appendChild(line);
+            });
+            content.appendChild(edgesGroup);
+            
+            // 绘制节点
+            const nodesGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            nodesGroup.setAttribute('id', 'nodesGroup');
+            graphData.nodes.forEach(node => {
+                const pos = nodePositions[node.id];
+                const color = typeColors[node.type] || '#71717a';
+                
+                const nodeGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                nodeGroup.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
+                nodeGroup.setAttribute('id', `node-${node.id}`);
+                nodeGroup.setAttribute('data-node-id', node.id);
+                nodeGroup.style.cursor = 'pointer';
+                nodeGroup.onclick = () => selectNode(node.id);
+                
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('r', node.type === 'sop' ? 25 : 20);
+                circle.setAttribute('fill', color);
+                circle.setAttribute('class', 'node-circle');
+                circle.setAttribute('stroke', selectedNode === node.id ? 'var(--accent-primary)' : '#09090b');
+                circle.setAttribute('stroke-width', selectedNode === node.id ? '4' : '2');
+                
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('y', 35);
+                label.setAttribute('class', 'node-label');
+                label.setAttribute('text-anchor', 'middle');
+                label.textContent = node.name.length > 8 ? node.name.substring(0, 8) + '...' : node.name;
+                
+                nodeGroup.appendChild(circle);
+                nodeGroup.appendChild(label);
+                nodesGroup.appendChild(nodeGroup);
+            });
+            content.appendChild(nodesGroup);
+            
+            content.setAttribute('transform', `translate(${currentTranslate.x}, ${currentTranslate.y}) scale(${currentScale})`);
+        }
+        
+        // 选中节点
+        function selectNode(nodeId) {
+            selectedNode = nodeId;
+            const node = graphData.nodes.find(n => n.id === nodeId);
+            if (!node) return;
+            
+            // 更新节点详情面板
+            document.getElementById('selectedNodeName').textContent = node.name;
+            document.getElementById('selectedNodeType').textContent = getTypeLabel(node.type);
+            document.getElementById('selectedNodeId').textContent = nodeId;
+            document.getElementById('editNodeName').value = node.name;
+            document.getElementById('editNodeDesc').value = node.definition ? node.definition.substring(0, 50) + '...' : '';
+            document.getElementById('selectedNodeKB').textContent = knowledgeBases[currentKB].name;
+            
+            // 更新节点定义
+            document.getElementById('nodeDefinitionContent').textContent = node.definition || '暂无定义';
+            
+            // 计算关联度（相关边数量）
+            const degree = graphData.edges.filter(e => e.source === nodeId || e.target === nodeId).length;
+            document.getElementById('selectedNodeDegree').textContent = degree;
+            
+            // 更新链路信息
+            updatePathInfo(nodeId);
+            
+            // 重新渲染图谱以高亮选中节点
+            renderGraph();
+            
+            // 切换到详情面板
+            switchPanelTab(document.querySelector('.panel-tab'), 'detail');
+        }
+        
+        function getTypeLabel(type) {
+            const labels = {
+                'concept': '概念',
+                'sop': 'SOP',
+                'document': '文档',
+                'event': '事件'
+            };
+            return labels[type] || type;
+        }
+        
+        // 更新链路信息
+        function updatePathInfo(nodeId) {
+            const paths = graphData.paths || [];
+            const relevantPaths = paths.filter(p => p.nodes.some(n => n.includes(getNodeNameById(nodeId))));
+            
+            document.getElementById('pathCount').textContent = relevantPaths.length || paths.length;
+            
+            const pathList = document.getElementById('pathList');
+            pathList.innerHTML = '';
+            
+            const pathsToShow = relevantPaths.length > 0 ? relevantPaths : paths;
+            pathsToShow.forEach((path, index) => {
+                const nodeName = getNodeNameById(nodeId);
+                const pathItem = document.createElement('div');
+                pathItem.className = 'path-item' + (index === 0 ? ' active' : '');
+                pathItem.onclick = () => highlightPath(index);
+                
+                const typeColor = path.type === '主链路' ? 'var(--accent-primary)' : 
+                                  path.type === '分支' ? 'var(--accent-warning)' : 'var(--accent-info)';
+                
+                pathItem.innerHTML = `
+                    <div class="path-header">
+                        <span class="path-name">${path.name}</span>
+                        <span class="path-badge" style="background: ${typeColor};">${path.type}</span>
+                    </div>
+                    <div class="path-nodes">
+                        ${path.nodes.map(n => `
+                            <span class="path-node ${n.includes(nodeName) || nodeName.includes(n) ? 'current' : ''}">${n}</span>
+                            <span class="path-arrow">→</span>
+                        `).slice(0, -1).join('').replace(/<span class="path-arrow">→<\/span>$/, '')}
+                    </div>
+                    <div class="path-function">
+                        <strong>功能说明：</strong>${path.function}
+                    </div>
+                `;
+                pathList.appendChild(pathItem);
+            });
+        }
+        
+        function getNodeNameById(nodeId) {
+            const node = graphData.nodes.find(n => n.id === nodeId);
+            return node ? node.name : nodeId;
+        }
+        
+        // 高亮链路
+        function highlightPath(pathIndex) {
+            document.querySelectorAll('.path-item').forEach((item, i) => {
+                item.classList.toggle('active', i === pathIndex);
+            });
+        }
+        
+        // 切换知识库
+        function switchKnowledgeBase(kbId) {
+            currentKB = kbId;
+            graphData = knowledgeBases[kbId];
+            selectedNode = null;
+            
+            // 更新当前知识库指示器
+            document.getElementById('currentKBName').textContent = knowledgeBases[kbId].name;
+            
+            // 更新统计数据
+            document.querySelector('.stat-value').textContent = graphData.nodes.length;
+            document.querySelectorAll('.stat-value')[1].textContent = graphData.edges.length;
+            document.querySelectorAll('.stat-value')[2].textContent = graphData.nodes.filter(n => n.type === 'sop').length;
+            
+            // 重新初始化图谱
+            initGraph();
+            
+            // 如果有节点，默认选中第一个
+            if (graphData.nodes.length > 0) {
+                selectNode(graphData.nodes[0].id);
+            }
+        }
+        
+        // 导出功能
+        function toggleExportDropdown() {
+            const dropdown = document.getElementById('exportDropdown');
+            dropdown.classList.toggle('visible');
+        }
+        
+        // 点击其他地方关闭下拉菜单
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('exportDropdown');
+            const exportBtn = e.target.closest('.export-dropdown');
+            if (!exportBtn && dropdown.classList.contains('visible')) {
+                dropdown.classList.remove('visible');
+            }
+        });
+        
+        function exportGraph(format) {
+            const dropdown = document.getElementById('exportDropdown');
+            dropdown.classList.remove('visible');
+            
+            let exportData = '';
+            let filename = `${knowledgeBases[currentKB].name}-知识图谱`;
+            let mimeType = 'text/plain';
+            
+            switch(format) {
+                case 'mermaid':
+                    exportData = generateMermaid();
+                    filename += '.mmd';
+                    break;
+                case 'json':
+                    exportData = generateJSON();
+                    filename += '.json';
+                    mimeType = 'application/json';
+                    break;
+                case 'dag':
+                    exportData = generateDAG();
+                    filename += '.dag';
+                    break;
+            }
+            
+            // 显示预览并下载
+            showExportPreview(format, exportData);
+        }
+        
+        function generateMermaid() {
+            let mermaid = 'graph TD\n';
+            
+            // 添加节点
+            graphData.nodes.forEach(node => {
+                const shape = node.type === 'sop' ? `((${node.name}))` : 
+                             node.type === 'event' ? `{${node.name}}` :
+                             node.type === 'document' ? `[/${node.name}/]` :
+                             `[${node.name}]`;
+                mermaid += `    ${node.id}${shape}\n`;
+            });
+            
+            mermaid += '\n';
+            
+            // 添加边
+            graphData.edges.forEach(edge => {
+                mermaid += `    ${edge.source} -->|${edge.type}| ${edge.target}\n`;
+            });
+            
+            // 添加样式
+            mermaid += '\n';
+            graphData.nodes.forEach(node => {
+                const color = typeColors[node.type] || '#71717a';
+                mermaid += `    style ${node.id} fill:${color},color:#fff\n`;
+            });
+            
+            return mermaid;
+        }
+        
+        function generateJSON() {
+            const data = {
+                knowledgeBase: knowledgeBases[currentKB].name,
+                exportTime: new Date().toISOString(),
+                nodes: graphData.nodes.map(n => ({
+                    id: n.id,
+                    name: n.name,
+                    type: n.type,
+                    definition: n.definition
+                })),
+                edges: graphData.edges.map(e => ({
+                    source: e.source,
+                    target: e.target,
+                    relationship: e.type
+                })),
+                paths: graphData.paths || []
+            };
+            return JSON.stringify(data, null, 2);
+        }
+        
+        function generateDAG() {
+            let dag = '# DAG Format Export\n';
+            dag += `# Knowledge Base: ${knowledgeBases[currentKB].name}\n`;
+            dag += `# Export Time: ${new Date().toISOString()}\n\n`;
+            
+            dag += '## Nodes\n';
+            graphData.nodes.forEach(node => {
+                dag += `NODE ${node.id} "${node.name}" [type=${node.type}]\n`;
+            });
+            
+            dag += '\n## Edges\n';
+            graphData.edges.forEach(edge => {
+                dag += `EDGE ${edge.source} -> ${edge.target} [label="${edge.type}"]\n`;
+            });
+            
+            dag += '\n## Paths\n';
+            (graphData.paths || []).forEach((path, i) => {
+                dag += `PATH ${i + 1}: ${path.name}\n`;
+                dag += `  TYPE: ${path.type}\n`;
+                dag += `  NODES: ${path.nodes.join(' -> ')}\n`;
+                dag += `  FUNCTION: ${path.function}\n\n`;
+            });
+            
+            return dag;
+        }
+        
+        function showExportPreview(format, data) {
+            const modal = document.getElementById('nodeModal');
+            const title = document.querySelector('.modal-title');
+            const content = document.querySelector('.modal-content');
+            
+            title.textContent = `📤 导出预览 - ${format.toUpperCase()} 格式`;
+            
+            let highlighted = data;
+            if (format === 'mermaid') {
+                highlighted = data.replace(/graph|style|TD/g, '<span class="keyword">$&</span>')
+                                  .replace(/\|([^|]+)\|/g, '|<span class="string">$1</span>|');
+            } else if (format === 'json') {
+                highlighted = data.replace(/"([^"]+)":/g, '"<span class="property">$1</span>":')
+                                  .replace(/: "([^"]+)"/g, ': "<span class="string">$1</span>"')
+                                  .replace(/: (\d+)/g, ': <span class="number">$1</span>');
+            }
+            
+            content.innerHTML = `
+                <div style="margin-bottom: 16px;">
+                    <p style="color: var(--text-muted); font-size: 13px;">
+                        知识库: <strong>${knowledgeBases[currentKB].name}</strong> | 
+                        节点: ${graphData.nodes.length} | 
+                        边: ${graphData.edges.length}
+                    </p>
+                </div>
+                <div class="export-preview">
+                    <pre>${highlighted}</pre>
+                </div>
+            `;
+            
+            document.querySelector('.modal-footer').innerHTML = `
+                <button class="btn btn-secondary" onclick="hideNodeModal()">关闭</button>
+                <button class="btn btn-secondary" onclick="copyToClipboard('${btoa(encodeURIComponent(data))}')">📋 复制</button>
+                <button class="btn btn-primary" onclick="downloadExport('${format}', '${btoa(encodeURIComponent(data))}')">💾 下载文件</button>
+            `;
+            
+            modal.classList.add('visible');
+        }
+        
+        function copyToClipboard(encodedData) {
+            const data = decodeURIComponent(atob(encodedData));
+            navigator.clipboard.writeText(data).then(() => {
+                alert('已复制到剪贴板！');
+            });
+        }
+        
+        function downloadExport(format, encodedData) {
+            const data = decodeURIComponent(atob(encodedData));
+            const extensions = { mermaid: 'mmd', json: 'json', dag: 'dag' };
+            const filename = `${knowledgeBases[currentKB].name}-知识图谱.${extensions[format]}`;
+            
+            const blob = new Blob([data], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function zoomIn() {
+            currentScale = Math.min(currentScale * 1.2, 3);
+            renderGraph();
+        }
+        
+        function zoomOut() {
+            currentScale = Math.max(currentScale / 1.2, 0.3);
+            renderGraph();
+        }
+        
+        function resetZoom() {
+            currentScale = 1;
+            currentTranslate = { x: 0, y: 0 };
+            renderGraph();
+        }
+        
+        function refreshGraph() {
+            initGraph();
+        }
+        
+        function switchPanelTab(element, panelId) {
+            document.querySelectorAll('.panel-tab').forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+            
+            document.querySelectorAll('.panel-content').forEach(panel => panel.style.display = 'none');
+            document.getElementById(panelId + '-panel').style.display = 'block';
+        }
+        
+        function showNodeModal() {
+            document.getElementById('nodeModal').classList.add('visible');
+        }
+        
+        function hideNodeModal() {
+            document.getElementById('nodeModal').classList.remove('visible');
+        }
+        
+        // 更新模式选择
+        document.querySelectorAll('.update-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.update-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        
+        // 初始化页面
+        function initPage() {
+            initGraph();
+            
+            // 更新统计数据
+            document.querySelector('.stat-value').textContent = graphData.nodes.length;
+            document.querySelectorAll('.stat-value')[1].textContent = graphData.edges.length;
+            document.querySelectorAll('.stat-value')[2].textContent = graphData.nodes.filter(n => n.type === 'sop').length;
+            
+            // 默认选中第一个节点
+            if (graphData.nodes.length > 0) {
+                setTimeout(() => selectNode(graphData.nodes[0].id), 100);
+            }
+        }
+        
+        window.addEventListener('load', initPage);
+        window.addEventListener('resize', initGraph);
+    </script>
+</body>
+</html>

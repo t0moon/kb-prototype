@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库评测 - 原型图</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --bg-tertiary: #f3f4f6;
+      --bg-elevated: #e5e7eb;
+      --border-default: #e5e7eb;
+      --border-subtle: #f3f4f6;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #9ca3af;
+      --accent-primary: #6366f1;
+      --accent-success: #22c55e;
+      --accent-warning: #f59e0b;
+      --accent-error: #ef4444;
+      --accent-info: #0ea5e9;
+      --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --transition-fast: 150ms ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* 顶部导航 */
+    .top-nav {
+      height: 56px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-back:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* 主模块切换 Tab */
+    .main-tabs {
+      display: flex;
+      gap: 4px;
+      margin-left: 24px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-md);
+      padding: 4px;
+    }
+
+    .main-tab {
+      padding: 8px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .main-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .main-tab.active {
+      background: var(--accent-primary);
+      color: white;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition-fast);
+    }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    /* 主容器 - 左右布局 */
+    .main-container {
+      display: flex;
+      height: calc(100vh - 56px);
+    }
+
+    /* 左侧导航 */
+    .side-nav {
+      width: 240px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-default);
+      padding: 20px 0;
+      flex-shrink: 0;
+    }
+
+    .nav-section {
+      margin-bottom: 24px;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0 20px;
+      margin-bottom: 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--accent-primary);
+      border-left-color: var(--accent-primary);
+    }
+
+    .nav-item-icon {
+      font-size: 18px;
+    }
+
+    .nav-item-badge {
+      margin-left: auto;
+      padding: 2px 8px;
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 内容区 */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* 内容卡片 */
+    .content-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* 测试模式切换 */
+    .test-mode-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 24px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-lg);
+      padding: 4px;
+    }
+
+    .test-mode-tab {
+      flex: 1;
+      padding: 14px 24px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+    }
+
+    .test-mode-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .test-mode-tab.active {
+      background: var(--bg-secondary);
+      color: var(--accent-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 单条测试区域 */
+    .single-test-area {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+    }
+
+    .query-input-section {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .query-label {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .query-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 16px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+
+    .query-textarea:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .query-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* 配置面板 */
+    .config-panel {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .config-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .config-group {
+      margin-bottom: 16px;
+    }
+
+    .config-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .config-select, .config-input {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .config-select:focus, .config-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .config-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* 批量测试区域 */
+    .batch-test-area {
+      display: none;
+    }
+
+    .batch-test-area.active {
+      display: block;
+    }
+
+    .single-test-area.hidden {
+      display: none;
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      margin-bottom: 24px;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .upload-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .upload-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .upload-formats {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .format-tag {
+      padding: 4px 12px;
+      background: var(--bg-tertiary);
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* 进度条 */
+    .progress-section {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .progress-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .progress-status {
+      font-size: 13px;
+      color: var(--accent-primary);
+    }
+
+    .progress-bar {
+      background: var(--bg-tertiary);
+      border-radius: 6px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gradient-primary);
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 批量结果表格 */
+    .batch-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .batch-table th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+    }
+
+    .batch-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    .batch-table tr:hover td {
+      background: var(--bg-tertiary);
+    }
+
+    .query-cell {
+      max-width: 400px;
+    }
+
+    .query-text {
+      font-weight: 500;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .hit-badge.success {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent-success);
+    }
+
+    .hit-badge.partial {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-warning);
+    }
+
+    .hit-badge.fail {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--accent-error);
+    }
+
+    .score-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    .score-cell.high { color: var(--accent-success); }
+    .score-cell.medium { color: var(--accent-warning); }
+    .score-cell.low { color: var(--accent-error); }
+
+    /* 命中结果展示 */
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .result-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition-fast);
+    }
+
+    .result-card:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--bg-elevated);
+    }
+
+    .result-rank {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .result-rank.top1 {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #000;
+    }
+
+    .result-rank.top2 {
+      background: linear-gradient(135deg, #94a3b8, #64748b);
+      color: #fff;
+    }
+
+    .result-rank.top3 {
+      background: linear-gradient(135deg, #cd7f32, #b87333);
+      color: #fff;
+    }
+
+    .result-rank.other {
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+    }
+
+    .result-doc {
+      flex: 1;
+    }
+
+    .result-doc-name {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .result-doc-path {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .result-score {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .result-score.high {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent-success);
+    }
+
+    .result-score.medium {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-warning);
+    }
+
+    .result-body {
+      padding: 20px;
+    }
+
+    .chunk-content {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    .chunk-content .highlight {
+      background: rgba(245, 158, 11, 0.3);
+      color: var(--accent-warning);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 8px;
+    }
+
+    .meta-tag {
+      padding: 4px 10px;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 8px 14px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .action-btn:hover {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    /* 统计卡片网格 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-value.primary { color: var(--accent-primary); }
+    .stat-value.success { color: var(--accent-success); }
+    .stat-value.warning { color: var(--accent-warning); }
+    .stat-value.info { color: var(--accent-info); }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 筛选器 */
+    .filter-bar {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 16px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .filter-select {
+      padding: 8px 12px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+
+    /* 图表占位 */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .chart-card {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-placeholder {
+      height: 200px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .chart-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    /* 历史列表 */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .history-item:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .history-item.selected {
+      border-left: 3px solid var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .history-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .history-icon.batch {
+      background: rgba(99, 102, 241, 0.15);
+    }
+
+    .history-icon.single {
+      background: rgba(14, 165, 233, 0.15);
+    }
+
+    .history-info {
+      flex: 1;
+    }
+
+    .history-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .history-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 16px;
+    }
+
+    .history-stats {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .history-stat {
+      text-align: center;
+    }
+
+    .history-stat-value {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .history-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* 模块内容切换 */
+    .module-content {
+      display: none;
+    }
+
+    .module-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <a href="index.html" class="nav-back">
+        <span>←</span>
+        <span>返回</span>
+      </a>
+      <span class="nav-title">📊 知识库评测</span>
+      <!-- 主模块切换 Tab -->
+      <div class="main-tabs">
+        <button class="main-tab active" onclick="switchMainTab('test')">测试</button>
+        <button class="main-tab" onclick="switchMainTab('eval')">评估</button>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-secondary">
+        <span>📥</span>
+        <span>导入测试集</span>
+      </button>
+      <button class="btn btn-secondary">
+        <span>📤</span>
+        <span>导出报告</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <!-- 左侧导航 -->
+    <div class="side-nav">
+      <div class="nav-section" id="test-nav-section">
+        <div class="nav-section-title">测试模块</div>
+        <div class="nav-item active" onclick="showModule('query-test')">
+          <span class="nav-item-icon">🔍</span>
+          <span>Query 命中测试</span>
+        </div>
+        <div class="nav-item" onclick="showModule('result-display')">
+          <span class="nav-item-icon">📄</span>
+          <span>命中结果展示</span>
+        </div>
+        <div class="nav-item" onclick="showModule('hit-stats')">
+          <span class="nav-item-icon">📊</span>
+          <span>命中率统计</span>
+        </div>
+        <div class="nav-item" onclick="showModule('history')">
+          <span class="nav-item-icon">📋</span>
+          <span>历史回溯</span>
+          <span class="nav-item-badge">42</span>
+        </div>
+      </div>
+
+      <div class="nav-section" id="eval-nav-section" style="display: none;">
+        <div class="nav-section-title">评估模块</div>
+        <div class="nav-item" onclick="showModule('context-eval')">
+          <span class="nav-item-icon">🎯</span>
+          <span>上下文质量评估</span>
+        </div>
+        <div class="nav-item" onclick="showModule('answer-eval')">
+          <span class="nav-item-icon">💬</span>
+          <span>回答质量评估</span>
+        </div>
+        <div class="nav-item" onclick="showModule('data-manage')">
+          <span class="nav-item-icon">💾</span>
+          <span>评测数据管理</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 内容区 -->
+    <div class="content-area">
+      <!-- ========== 1. Query 命中测试 ========== -->
+      <div class="module-content active" id="query-test">
+        <div class="page-header">
+          <h1 class="page-title">
+            <span>🔍</span>
+            Query 命中测试
+          </h1>
+          <p class="page-desc">支持单条和批量 Query 测试，验证知识库检索效果</p>
+        </div>
+
+        <div class="content-card">
+          <!-- 测试模式切换 -->
+          <div class="test-mode-tabs">
+            <button class="test-mode-tab active" onclick="switchTestMode('single')">
+              📝 单条测试
+            </button>
+            <button class="test-mode-tab" onclick="switchTestMode('batch')">
+              📋 批量测试
+            </button>
+          </div>
+
+          <!-- 单条测试 -->
+          <div class="single-test-area" id="single-test-area">
+            <div class="query-input-section">
+              <div class="query-label">
+                <span>📝</span>
+                <span>输入测试 Query</span>
+              </div>
+              <textarea class="query-textarea" placeholder="请输入要测试的查询问题...">提现到账时间是多久？为什么会提现失败？</textarea>
+              <div class="query-actions">
+                <button class="btn btn-secondary">清空</button>
+                <button class="btn btn-primary">
+                  <span>🚀</span>
+                  <span>开始测试</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="config-panel">
+              <div class="config-title">
+                <span>⚙️</span>
+                <span>测试参数配置</span>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">Top K 设置</label>
+                <select class="config-select">
+                  <option>Top 1</option>
+                  <option>Top 3</option>
+                  <option selected>Top 5</option>
+                  <option>Top 10</option>
+                </select>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">相似度阈值</label>
+                <input type="number" class="config-input" value="0.5" step="0.05" min="0" max="1" />
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">指定知识库</label>
+                <select class="config-select">
+                  <option>全部知识库</option>
+                  <option selected>客服-提现问题</option>
+                  <option>VIP会员权益</option>
+                  <option>广告投放指南</option>
+                </select>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">子知识库 / 分类</label>
+                <select class="config-select">
+                  <option selected>全部分类</option>
+                  <option>操作指南</option>
+                  <option>常见问题</option>
+                  <option>故障排查</option>
+                </select>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">指定文档范围</label>
+                <select class="config-select">
+                  <option selected>全部文档</option>
+                  <option>提现操作指南.pdf</option>
+                  <option>常见问题FAQ.md</option>
+                  <option>银行限额说明.xlsx</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 批量测试 -->
+          <div class="batch-test-area" id="batch-test-area">
+            <div class="upload-zone">
+              <div class="upload-icon">📁</div>
+              <div class="upload-title">上传批量测试集</div>
+              <div class="upload-desc">拖拽文件到此处，或点击选择文件</div>
+              <div class="upload-formats">
+                <span class="format-tag">CSV</span>
+                <span class="format-tag">Excel (.xlsx)</span>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <div>
+                <button class="btn btn-secondary btn-sm">📥 下载模板</button>
+              </div>
+              <div style="display: flex; gap: 12px;">
+                <button class="btn btn-secondary btn-sm">⏸️ 暂停</button>
+                <button class="btn btn-primary btn-sm">▶️ 开始批量测试</button>
+              </div>
+            </div>
+
+            <!-- 进度显示 -->
+            <div class="progress-section">
+              <div class="progress-header">
+                <span class="progress-title">📊 批量测试进度</span>
+                <span class="progress-status">运行中...</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%;"></div>
+              </div>
+              <div class="progress-info">
+                <span>已完成 75 / 100 条</span>
+                <span>预计剩余 2 分钟</span>
+              </div>
+            </div>
+
+            <!-- 批量结果表格 -->
+            <table class="batch-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">#</th>
+                  <th>测试 Query</th>
+                  <th style="width: 120px;">命中状态</th>
+                  <th style="width: 100px;">Top-1 分数</th>
+                  <th style="width: 100px;">Top-3 命中</th>
+                  <th style="width: 100px;">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td class="query-cell">
+                    <div class="query-text">提现多久到账？</div>
+                  </td>
+                  <td><span class="hit-badge success">✓ 命中</span></td>
+                  <td class="score-cell high">0.96</td>
+                  <td class="score-cell high">3/3</td>
+                  <td><button class="action-btn">查看详情</button></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td class="query-cell">
+                    <div class="query-text">为什么提现失败了？</div>
+                  </td>
+                  <td><span class="hit-badge success">✓ 命中</span></td>
+                  <td class="score-cell high">0.91</td>
+                  <td class="score-cell high">3/3</td>
+                  <td><button class="action-btn">查看详情</button></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td class="query-cell">
+                    <div class="query-text">银行卡限额是多少？</div>
+                  </td>
+                  <td><span class="hit-badge partial">△ 部分</span></td>
+                  <td class="score-cell medium">0.72</td>
+                  <td class="score-cell medium">2/3</td>
+                  <td><button class="action-btn">查看详情</button></td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td class="query-cell">
+                    <div class="query-text">如何修改提现银行卡？</div>
+                  </td>
+                  <td><span class="hit-badge fail">✗ 未命中</span></td>
+                  <td class="score-cell low">0.38</td>
+                  <td class="score-cell low">0/3</td>
+                  <td><button class="action-btn">查看详情</button></td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td class="query-cell">
+                    <div class="query-text">提现手续费怎么算？</div>
+                  </td>
+                  <td><span class="hit-badge success">✓ 命中</span></td>
+                  <td class="score-cell high">0.88</td>
+                  <td class="score-cell high">3/3</td>
+                  <td><button class="action-btn">查看详情</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 2. 命中结果展示 ========== -->
+      <div class="module-content" id="result-display">
+        <div class="page-header">
+          <h1 class="page-title">
+            <span>📄</span>
+            命中结果展示
+          </h1>
+          <p class="page-desc">按 TopK 顺序展示命中结果，支持查看 Chunk 详情和原文对照</p>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🔍</span>
+              <span>Query: "提现到账时间是多久？"</span>
+            </div>
+            <div class="card-actions">
+              <span style="font-size: 13px; color: var(--text-muted);">共 5 条结果 · Top K = 5</span>
+            </div>
+          </div>
+
+          <div class="result-list">
+            <!-- Top 1 -->
+            <div class="result-card">
+              <div class="result-header">
+                <div class="result-rank top1">1</div>
+                <div class="result-doc">
+                  <div class="result-doc-name">提现操作指南 v2.0.pdf</div>
+                  <div class="result-doc-path">客服-提现 / 操作指南 / 第 12 段</div>
+                </div>
+                <div class="result-score high">0.96</div>
+              </div>
+              <div class="result-body">
+                <div class="chunk-content">
+                  <span class="highlight">提现到账时间</span>说明：普通提现（T+1）将在申请后的下一个工作日24:00前到账；实时到账功能支持秒级到账。<span class="highlight">提现失败</span>常见原因包括：银行卡信息错误、超出限额、账户异常等...
+                </div>
+                <div class="result-meta">
+                  <div class="meta-tags">
+                    <span class="meta-tag">📊 1,456 字符</span>
+                    <span class="meta-tag">🔢 第 12/45 段</span>
+                    <span class="meta-tag">👁️ 历史命中 156 次</span>
+                  </div>
+                  <div class="result-actions">
+                    <button class="action-btn">📄 对照原文</button>
+                    <button class="action-btn">📋 复制内容</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top 2 -->
+            <div class="result-card">
+              <div class="result-header">
+                <div class="result-rank top2">2</div>
+                <div class="result-doc">
+                  <div class="result-doc-name">常见问题FAQ.md</div>
+                  <div class="result-doc-path">客服-提现 / FAQ / 第 3 段</div>
+                </div>
+                <div class="result-score high">0.91</div>
+              </div>
+              <div class="result-body">
+                <div class="chunk-content">
+                  Q: <span class="highlight">为什么提现失败</span>？<br>
+                  A: 提现失败的常见原因包括：1. 银行卡号填写错误 2. 单笔或单日金额超过限额 3. 账户存在安全风险...
+                </div>
+                <div class="result-meta">
+                  <div class="meta-tags">
+                    <span class="meta-tag">📊 892 字符</span>
+                    <span class="meta-tag">🔢 第 3/28 段</span>
+                  </div>
+                  <div class="result-actions">
+                    <button class="action-btn">📄 对照原文</button>
+                    <button class="action-btn">📋 复制内容</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top 3 -->
+            <div class="result-card">
+              <div class="result-header">
+                <div class="result-rank top3">3</div>
+                <div class="result-doc">
+                  <div class="result-doc-name">银行限额说明.xlsx</div>
+                  <div class="result-doc-path">客服-提现 / 限额规则 / 第 1 段</div>
+                </div>
+                <div class="result-score medium">0.78</div>
+              </div>
+              <div class="result-body">
+                <div class="chunk-content">
+                  各银行提现限额一览表：工商银行单笔限额5万，单日限额20万；建设银行单笔限额3万，单日限额10万；招商银行单笔限额2万，单日限额5万...
+                </div>
+                <div class="result-meta">
+                  <div class="meta-tags">
+                    <span class="meta-tag">📊 654 字符</span>
+                    <span class="meta-tag">🔢 第 1/12 段</span>
+                  </div>
+                  <div class="result-actions">
+                    <button class="action-btn">📄 对照原文</button>
+                    <button class="action-btn">📋 复制内容</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 3. 命中率统计 ========== -->
+      <div class="module-content" id="hit-stats">
+        <div class="page-header">
+          <h1 class="page-title">
+            <span>📊</span>
+            命中率统计
+          </h1>
+          <p class="page-desc">查看命中率指标、趋势分析和多维度统计</p>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value primary">89.6%</div>
+            <div class="stat-label">Top-1 命中率</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value success">94.2%</div>
+            <div class="stat-label">Top-3 命中率</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value success">96.8%</div>
+            <div class="stat-label">Top-5 命中率</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value info">0.86</div>
+            <div class="stat-label">平均相似度</div>
+          </div>
+        </div>
+
+        <!-- 筛选器 -->
+        <div class="content-card">
+          <div class="filter-bar">
+            <div class="filter-group">
+              <span class="filter-label">按知识库:</span>
+              <select class="filter-select">
+                <option>全部知识库</option>
+                <option>客服-提现问题</option>
+                <option>VIP会员权益</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">按文档:</span>
+              <select class="filter-select">
+                <option>全部文档</option>
+                <option>提现操作指南.pdf</option>
+                <option>常见问题FAQ.md</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">按批次:</span>
+              <select class="filter-select">
+                <option>全部批次</option>
+                <option>测试集 v2 (01-27)</option>
+                <option>回归测试 (01-26)</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">时间范围:</span>
+              <select class="filter-select">
+                <option>最近 7 天</option>
+                <option>最近 30 天</option>
+                <option>全部时间</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 图表区域 -->
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-title">
+                <span>📈</span>
+                <span>命中率趋势</span>
+              </div>
+              <div class="chart-placeholder">
+                <div class="chart-icon">📈</div>
+                <div>命中率趋势折线图</div>
+                <div style="font-size: 12px; margin-top: 4px;">展示近 7 天 Top-1/Top-3/Top-5 命中率变化</div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">
+                <span>📊</span>
+                <span>TopK 对比</span>
+              </div>
+              <div class="chart-placeholder">
+                <div class="chart-icon">📊</div>
+                <div>TopK 命中率柱状图</div>
+                <div style="font-size: 12px; margin-top: 4px;">Top-1 / Top-3 / Top-5 / Top-10 对比</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 4. 历史回溯 ========== -->
+      <div class="module-content" id="history">
+        <div class="page-header">
+          <h1 class="page-title">
+            <span>📋</span>
+            测试结果留存与历史回溯
+          </h1>
+          <p class="page-desc">查看历史测试记录，支持结果对比和回溯</p>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📂</span>
+              <span>历史测试任务</span>
+            </div>
+            <div class="card-actions">
+              <select class="filter-select">
+                <option>全部类型</option>
+                <option>批量测试</option>
+                <option>单条测试</option>
+              </select>
+              <select class="filter-select">
+                <option>全部知识库</option>
+                <option>客服-提现问题</option>
+                <option>VIP会员权益</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="history-list">
+            <div class="history-item selected">
+              <div class="history-icon batch">📋</div>
+              <div class="history-info">
+                <div class="history-name">提现问题测试集 v2</div>
+                <div class="history-meta">
+                  <span>📚 客服-提现问题</span>
+                  <span>👤 张三</span>
+                  <span>🕐 2026-01-27 14:30</span>
+                </div>
+              </div>
+              <div class="history-stats">
+                <div class="history-stat">
+                  <div class="history-stat-value" style="color: var(--accent-success);">92.5%</div>
+                  <div class="history-stat-label">命中率</div>
+                </div>
+                <div class="history-stat">
+                  <div class="history-stat-value" style="color: var(--accent-primary);">100</div>
+                  <div class="history-stat-label">Query数</div>
+                </div>
+              </div>
+              <div class="history-actions">
+                <button class="action-btn">查看详情</button>
+                <button class="action-btn">对比</button>
+              </div>
+            </div>
+
+            <div class="history-item">
+              <div class="history-icon batch">📋</div>
+              <div class="history-info">
+                <div class="history-name">新版本回归测试</div>
+                <div class="history-meta">
+                  <span>📚 客服-提现问题</span>
+                  <span>👤 李四</span>
+                  <span>🕐 2026-01-26 10:15</span>
+                </div>
+              </div>
+              <div class="history-stats">
+                <div class="history-stat">
+                  <div class="history-stat-value" style="color: var(--accent-warning);">88.3%</div>
+                  <div class="history-stat-label">命中率</div>
+                </div>
+                <div class="history-stat">
+                  <div class="history-stat-value" style="color: var(--accent-primary);">100</div>
+                  <div class="history-stat-label">Query数</div>
+                </div>
+              </div>
+              <div class="history-actions">
+                <button class="action-btn">查看详情</button>
+                <button class="action-btn">对比</button>
+              </div>
+            </div>
+
+            <div class="history-item">
+              <div class="history-icon single">📝</div>
+              <div class="history-info">
+                <div class="history-name">单条测试: 提现到账时间</div>
+                <div class="history-meta">
+                  <span>📚 客服-提现问题</span>
+                  <span>👤 王五</span>
+                  <span>🕐 2026-01-25 16:45</span>
+                </div>
+              </div>
+              <div class="history-stats">
+                <div class="history-stat">
+                  <div class="history-stat-value" style="color: var(--accent-success);">5/5</div>
+                  <div class="history-stat-label">命中</div>
+                </div>
+                <div class="history-stat">
+                  <div class="history-stat-value" style="color: var(--accent-info);">0.96</div>
+                  <div class="history-stat-label">Top-1</div>
+                </div>
+              </div>
+              <div class="history-actions">
+                <button class="action-btn">查看详情</button>
+                <button class="action-btn">对比</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 测试配置记录 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>⚙️</span>
+              <span>测试配置详情</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div style="background: var(--bg-primary); padding: 20px; border-radius: var(--radius-lg);">
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">📋 测试信息</div>
+              <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">任务名称</span>
+                  <span>提现问题测试集 v2</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">测试时间</span>
+                  <span>2026-01-27 14:30</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">操作者</span>
+                  <span>张三</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">Query 数量</span>
+                  <span>100 条</span>
+                </div>
+              </div>
+            </div>
+            <div style="background: var(--bg-primary); padding: 20px; border-radius: var(--radius-lg);">
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">⚙️ 配置参数</div>
+              <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">Top K</span>
+                  <span>5</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">相似度阈值</span>
+                  <span>0.5</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">知识库版本</span>
+                  <span>v1.2.0</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-muted);">Embedding 模型</span>
+                  <span>text-embedding-3-large</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 5. 上下文质量评估 ========== -->
+      <div class="module-content" id="context-eval">
+        <div class="page-header">
+          <h1 class="page-title"><span>🎯</span> 上下文质量评估</h1>
+          <p class="page-desc">基于命中结果自动构建上下文，评估上下文精确度与召回率</p>
+        </div>
+
+        <!-- 统计概览 -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value primary">87.3%</div>
+            <div class="stat-label">上下文精确度</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value success">91.5%</div>
+            <div class="stat-label">上下文召回率</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value info">89.4%</div>
+            <div class="stat-label">综合评分</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value warning">156</div>
+            <div class="stat-label">已评估样本</div>
+          </div>
+        </div>
+
+        <!-- 评估配置 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>⚙️</span>
+              <span>评估配置</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm">
+                <span>🚀</span>
+                <span>开始评估</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <!-- 左侧：数据源配置 -->
+            <div style="background: var(--bg-primary); padding: 20px; border-radius: var(--radius-lg);">
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">📊 数据源配置</div>
+              
+              <div class="config-group">
+                <label class="config-label">选择测试批次</label>
+                <select class="config-select">
+                  <option>提现问题测试集 v2 (01-27)</option>
+                  <option>新版本回归测试 (01-26)</option>
+                  <option>全量测试集 v1.0</option>
+                </select>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">上下文构建方式</label>
+                <select class="config-select">
+                  <option>基于 Top-K 命中结果自动构建</option>
+                  <option>使用预设上下文模板</option>
+                  <option>自定义上下文拼接规则</option>
+                </select>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">参考答案来源</label>
+                <select class="config-select">
+                  <option>使用测试集标注答案</option>
+                  <option>使用历史人工校验答案</option>
+                  <option>无参考答案（仅评估召回）</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 右侧：评估指标配置 -->
+            <div style="background: var(--bg-primary); padding: 20px; border-radius: var(--radius-lg);">
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">📐 评估指标</div>
+              
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-md); cursor: pointer;">
+                  <input type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--accent-primary);">
+                  <div>
+                    <div style="font-size: 14px; font-weight: 500;">上下文精确度 (Context Precision)</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">命中 Chunk 中与 Query/答案强相关内容占比</div>
+                  </div>
+                </label>
+                
+                <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-md); cursor: pointer;">
+                  <input type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--accent-primary);">
+                  <div>
+                    <div style="font-size: 14px; font-weight: 500;">上下文召回率 (Context Recall)</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">与 Query 相关的关键信息是否被召回</div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="config-group" style="margin-top: 16px;">
+                <label class="config-label">评估模型</label>
+                <select class="config-select">
+                  <option>GPT-4o (推荐)</option>
+                  <option>GPT-4o-mini</option>
+                  <option>Claude-3.5-Sonnet</option>
+                  <option>本地部署模型</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 评估结果列表 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📋</span>
+              <span>评估结果详情</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-secondary btn-sm">🏷️ 人工标注</button>
+              <button class="btn btn-secondary btn-sm">📤 导出结果</button>
+            </div>
+          </div>
+
+          <table class="batch-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">#</th>
+                <th>Query</th>
+                <th style="width: 120px;">精确度</th>
+                <th style="width: 120px;">召回率</th>
+                <th style="width: 100px;">评估方式</th>
+                <th style="width: 100px;">人工校验</th>
+                <th style="width: 100px;">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td class="query-cell">
+                  <div class="query-text">提现多久到账？</div>
+                </td>
+                <td class="score-cell high">92.5%</td>
+                <td class="score-cell high">95.0%</td>
+                <td><span class="hit-badge success">🤖 LLM</span></td>
+                <td><span class="hit-badge success">✓ 已校验</span></td>
+                <td><button class="action-btn">查看详情</button></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td class="query-cell">
+                  <div class="query-text">为什么提现失败了？</div>
+                </td>
+                <td class="score-cell high">88.3%</td>
+                <td class="score-cell high">91.2%</td>
+                <td><span class="hit-badge success">🤖 LLM</span></td>
+                <td><span class="hit-badge partial">⏳ 待校验</span></td>
+                <td><button class="action-btn">查看详情</button></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td class="query-cell">
+                  <div class="query-text">银行卡限额是多少？</div>
+                </td>
+                <td class="score-cell medium">72.1%</td>
+                <td class="score-cell high">85.6%</td>
+                <td><span class="hit-badge success">🤖 LLM</span></td>
+                <td><span class="hit-badge partial">⏳ 待校验</span></td>
+                <td><button class="action-btn">查看详情</button></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td class="query-cell">
+                  <div class="query-text">如何修改提现银行卡？</div>
+                </td>
+                <td class="score-cell low">45.2%</td>
+                <td class="score-cell medium">62.3%</td>
+                <td><span class="hit-badge success">🤖 LLM</span></td>
+                <td><span class="hit-badge fail">✗ 不通过</span></td>
+                <td><button class="action-btn">查看详情</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 人工标注面板 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>✏️</span>
+              <span>人工标注校验</span>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-primary); padding: 20px; border-radius: var(--radius-lg);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+              <div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">Query</div>
+                <div style="font-size: 15px; font-weight: 500; padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-md);">提现多久到账？</div>
+              </div>
+              <div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">LLM 评估结果</div>
+                <div style="display: flex; gap: 16px; padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-md);">
+                  <span>精确度: <strong style="color: var(--accent-success);">92.5%</strong></span>
+                  <span>召回率: <strong style="color: var(--accent-success);">95.0%</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 16px;">
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">召回上下文</div>
+              <div style="padding: 16px; background: var(--bg-tertiary); border-radius: var(--radius-md); font-size: 14px; line-height: 1.8; color: var(--text-secondary);">
+                <span style="background: rgba(245, 158, 11, 0.3); color: var(--accent-warning); padding: 2px 6px; border-radius: 4px;">提现到账时间</span>说明：普通提现（T+1）将在申请后的下一个工作日24:00前到账；实时到账功能支持秒级到账...
+              </div>
+            </div>
+
+            <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;">
+              <span style="font-size: 14px;">人工校验结果：</span>
+              <button class="btn btn-secondary btn-sm" style="background: rgba(34, 197, 94, 0.15); border-color: var(--accent-success); color: var(--accent-success);">✓ 通过</button>
+              <button class="btn btn-secondary btn-sm">✗ 不通过</button>
+              <button class="btn btn-secondary btn-sm">⏭️ 跳过</button>
+              <div style="margin-left: auto;">
+                <input type="text" class="config-input" placeholder="备注说明（可选）" style="width: 300px;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 6. 回答质量评估 ========== -->
+      <div class="module-content" id="answer-eval">
+        <div class="page-header">
+          <h1 class="page-title"><span>💬</span> 回答质量评估</h1>
+          <p class="page-desc">基于「Query + 上下文 + 模型回答」评估忠实度与答案相关性</p>
+        </div>
+
+        <!-- 统计概览 -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value primary">94.2%</div>
+            <div class="stat-label">忠实度</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value success">89.7%</div>
+            <div class="stat-label">答案相关性</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value info">91.9%</div>
+            <div class="stat-label">综合评分</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value warning">128</div>
+            <div class="stat-label">已评估样本</div>
+          </div>
+        </div>
+
+        <!-- 评估配置 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>⚙️</span>
+              <span>评估配置</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary btn-sm">
+                <span>🚀</span>
+                <span>开始评估</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <!-- 左侧：数据源配置 -->
+            <div style="background: var(--bg-primary); padding: 20px; border-radius: var(--radius-lg);">
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">📊 数据源配置</div>
+              
+              <div class="config-group">
+                <label class="config-label">选择上下文评估批次</label>
+                <select class="config-select">
+                  <option>提现问题测试集 v2 (01-27)</option>
+                  <option>新版本回归测试 (01-26)</option>
+                </select>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">回答生成模型</label>
+                <select class="config-select">
+                  <option>GPT-4o</option>
+                  <option>GPT-4o-mini</option>
+                  <option>Claude-3.5-Sonnet</option>
+                  <option>Qwen-72B</option>
+                </select>
+              </div>
+
+              <div class="config-group">
+                <label class="config-label">Prompt 模板</label>
+                <select class="config-select">
+                  <option>默认 RAG 回答模板</option>
+                  <option>客服场景专用模板</option>
+                  <option>自定义模板</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 右侧：评估指标配置 -->
+            <div style="background: var(--bg-primary); padding: 20px; border-radius: var(--radius-lg);">
+              <div style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">📐 评估指标</div>
+              
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-md); cursor: pointer;">
+                  <input type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--accent-primary);">
+                  <div>
+                    <div style="font-size: 14px; font-weight: 500;">忠实度 (Faithfulness)</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">回答是否忠实于上下文，无幻觉内容</div>
+                  </div>
+                </label>
+                
+                <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-md); cursor: pointer;">
+                  <input type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--accent-primary);">
+                  <div>
+                    <div style="font-size: 14px; font-weight: 500;">答案相关性 (Answer Relevance)</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">回答是否准确回应了用户的问题</div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="config-group" style="margin-top: 16px;">
+                <label class="config-label">评估模型</label>
+                <select class="config-select">
+                  <option>GPT-4o (推荐)</option>
+                  <option>GPT-4o-mini</option>
+                  <option>Claude-3.5-Sonnet</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 评估结果列表 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📋</span>
+              <span>评估结果详情</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-secondary btn-sm">📤 导出结果</button>
+            </div>
+          </div>
+
+          <table class="batch-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">#</th>
+                <th>Query</th>
+                <th style="width: 120px;">忠实度</th>
+                <th style="width: 120px;">相关性</th>
+                <th style="width: 100px;">综合评分</th>
+                <th style="width: 100px;">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td class="query-cell">
+                  <div class="query-text">提现多久到账？</div>
+                </td>
+                <td class="score-cell high">98.0%</td>
+                <td class="score-cell high">95.5%</td>
+                <td class="score-cell high">96.8%</td>
+                <td><button class="action-btn">查看详情</button></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td class="query-cell">
+                  <div class="query-text">为什么提现失败了？</div>
+                </td>
+                <td class="score-cell high">95.2%</td>
+                <td class="score-cell high">88.7%</td>
+                <td class="score-cell high">91.9%</td>
+                <td><button class="action-btn">查看详情</button></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td class="query-cell">
+                  <div class="query-text">银行卡限额是多少？</div>
+                </td>
+                <td class="score-cell high">92.3%</td>
+                <td class="score-cell medium">78.5%</td>
+                <td class="score-cell medium">85.4%</td>
+                <td><button class="action-btn">查看详情</button></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td class="query-cell">
+                  <div class="query-text">如何修改提现银行卡？</div>
+                </td>
+                <td class="score-cell medium">68.5%</td>
+                <td class="score-cell low">52.1%</td>
+                <td class="score-cell low">60.3%</td>
+                <td><button class="action-btn">查看详情</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 详情展示 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🔍</span>
+              <span>评估详情展示</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+            <!-- Query -->
+            <div style="background: var(--bg-primary); padding: 16px; border-radius: var(--radius-lg);">
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">Query</div>
+              <div style="font-size: 15px; font-weight: 500;">提现多久到账？</div>
+            </div>
+
+            <!-- 上下文 -->
+            <div style="background: var(--bg-primary); padding: 16px; border-radius: var(--radius-lg);">
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">召回上下文</div>
+              <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">提现到账时间说明：普通提现（T+1）将在申请后的下一个工作日24:00前到账；实时到账功能支持秒级到账...</div>
+            </div>
+
+            <!-- 模型回答 -->
+            <div style="background: var(--bg-primary); padding: 16px; border-radius: var(--radius-lg);">
+              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">模型回答</div>
+              <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">您好！普通提现一般在下一个工作日24:00前到账（T+1），如果您开通了实时到账功能，可以实现秒级到账。</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div style="background: rgba(34, 197, 94, 0.1); padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--accent-success);">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span style="font-size: 18px;">✅</span>
+                <span style="font-size: 14px; font-weight: 600; color: var(--accent-success);">忠实度评估: 98.0%</span>
+              </div>
+              <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                模型回答完全基于上下文信息，准确引用了"T+1"和"实时到账秒级到账"等关键信息，无幻觉内容。
+              </div>
+            </div>
+
+            <div style="background: rgba(34, 197, 94, 0.1); padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--accent-success);">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span style="font-size: 18px;">✅</span>
+                <span style="font-size: 14px; font-weight: 600; color: var(--accent-success);">相关性评估: 95.5%</span>
+              </div>
+              <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                回答直接回应了用户关于"到账时间"的问题，提供了清晰的时间预期，信息完整且易于理解。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 7. 评测数据管理 ========== -->
+      <div class="module-content" id="data-manage">
+        <div class="page-header">
+          <h1 class="page-title"><span>💾</span> 评测数据管理</h1>
+          <p class="page-desc">管理评测结果数据，支持多维度查询与导出</p>
+        </div>
+
+        <!-- 统计概览 -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value primary">1,256</div>
+            <div class="stat-label">总评测记录</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value success">42</div>
+            <div class="stat-label">评测批次</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value info">8</div>
+            <div class="stat-label">关联知识库</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value warning">5</div>
+            <div class="stat-label">评估模型</div>
+          </div>
+        </div>
+
+        <!-- 筛选条件 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>🔍</span>
+              <span>筛选条件</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-secondary btn-sm">🔄 重置筛选</button>
+            </div>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom: 0;">
+            <div class="filter-group">
+              <span class="filter-label">知识库:</span>
+              <select class="filter-select">
+                <option>全部知识库</option>
+                <option>客服-提现问题</option>
+                <option>VIP会员权益</option>
+                <option>广告投放指南</option>
+                <option>支付问题FAQ</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">评估模型:</span>
+              <select class="filter-select">
+                <option>全部模型</option>
+                <option>GPT-4o</option>
+                <option>GPT-4o-mini</option>
+                <option>Claude-3.5-Sonnet</option>
+                <option>Qwen-72B</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">评测类型:</span>
+              <select class="filter-select">
+                <option>全部类型</option>
+                <option>上下文评估</option>
+                <option>回答评估</option>
+                <option>综合评估</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">时间范围:</span>
+              <select class="filter-select">
+                <option>最近 7 天</option>
+                <option>最近 30 天</option>
+                <option>最近 90 天</option>
+                <option>全部时间</option>
+                <option>自定义范围...</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 数据列表 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📊</span>
+              <span>评测记录列表</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-secondary btn-sm">
+                <span>📥</span>
+                <span>导出 CSV</span>
+              </button>
+              <button class="btn btn-secondary btn-sm">
+                <span>📥</span>
+                <span>导出 Excel</span>
+              </button>
+            </div>
+          </div>
+
+          <table class="batch-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;"><input type="checkbox" style="width: 16px; height: 16px;"></th>
+                <th>评测批次</th>
+                <th style="width: 140px;">知识库</th>
+                <th style="width: 120px;">评估模型</th>
+                <th style="width: 100px;">Query 数</th>
+                <th style="width: 100px;">综合评分</th>
+                <th style="width: 140px;">创建时间</th>
+                <th style="width: 120px;">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" style="width: 16px; height: 16px;"></td>
+                <td>
+                  <div style="font-weight: 500;">提现问题测试集 v2 - 综合评估</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">包含上下文 + 回答评估</div>
+                </td>
+                <td>客服-提现问题</td>
+                <td>GPT-4o</td>
+                <td>100</td>
+                <td class="score-cell high">91.2%</td>
+                <td>2026-01-27 14:30</td>
+                <td>
+                  <div style="display: flex; gap: 6px;">
+                    <button class="action-btn">查看</button>
+                    <button class="action-btn">🗑️</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="width: 16px; height: 16px;"></td>
+                <td>
+                  <div style="font-weight: 500;">新版本回归测试 - 上下文评估</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">仅上下文质量评估</div>
+                </td>
+                <td>客服-提现问题</td>
+                <td>GPT-4o-mini</td>
+                <td>100</td>
+                <td class="score-cell medium">85.6%</td>
+                <td>2026-01-26 10:15</td>
+                <td>
+                  <div style="display: flex; gap: 6px;">
+                    <button class="action-btn">查看</button>
+                    <button class="action-btn">🗑️</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="width: 16px; height: 16px;"></td>
+                <td>
+                  <div style="font-weight: 500;">VIP权益测试集 v1 - 回答评估</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">仅回答质量评估</div>
+                </td>
+                <td>VIP会员权益</td>
+                <td>Claude-3.5-Sonnet</td>
+                <td>50</td>
+                <td class="score-cell high">93.4%</td>
+                <td>2026-01-25 16:45</td>
+                <td>
+                  <div style="display: flex; gap: 6px;">
+                    <button class="action-btn">查看</button>
+                    <button class="action-btn">🗑️</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="width: 16px; height: 16px;"></td>
+                <td>
+                  <div style="font-weight: 500;">广告投放知识库评测</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">综合评估</div>
+                </td>
+                <td>广告投放指南</td>
+                <td>GPT-4o</td>
+                <td>75</td>
+                <td class="score-cell high">88.9%</td>
+                <td>2026-01-24 09:20</td>
+                <td>
+                  <div style="display: flex; gap: 6px;">
+                    <button class="action-btn">查看</button>
+                    <button class="action-btn">🗑️</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="width: 16px; height: 16px;"></td>
+                <td>
+                  <div style="font-weight: 500;">支付问题压力测试</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">大规模批量评估</div>
+                </td>
+                <td>支付问题FAQ</td>
+                <td>Qwen-72B</td>
+                <td>500</td>
+                <td class="score-cell medium">82.1%</td>
+                <td>2026-01-23 11:30</td>
+                <td>
+                  <div style="display: flex; gap: 6px;">
+                    <button class="action-btn">查看</button>
+                    <button class="action-btn">🗑️</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 分页 -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+            <div style="font-size: 13px; color: var(--text-muted);">
+              共 42 条记录，显示 1-5 条
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="action-btn" disabled style="opacity: 0.5;">← 上一页</button>
+              <button class="action-btn" style="background: var(--accent-primary); color: white; border-color: var(--accent-primary);">1</button>
+              <button class="action-btn">2</button>
+              <button class="action-btn">3</button>
+              <button class="action-btn">...</button>
+              <button class="action-btn">9</button>
+              <button class="action-btn">下一页 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 数据统计图表 -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📈</span>
+              <span>评测趋势分析</span>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-title">
+                <span>📊</span>
+                <span>评分趋势</span>
+              </div>
+              <div class="chart-placeholder">
+                <div class="chart-icon">📈</div>
+                <div>评分趋势折线图</div>
+                <div style="font-size: 12px; margin-top: 4px;">展示各知识库评测评分变化趋势</div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">
+                <span>🥧</span>
+                <span>模型使用分布</span>
+              </div>
+              <div class="chart-placeholder">
+                <div class="chart-icon">🥧</div>
+                <div>模型使用饼图</div>
+                <div style="font-size: 12px; margin-top: 4px;">各评估模型使用占比统计</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 主模块 Tab 切换（测试/评估）
+    function switchMainTab(tab) {
+      // 更新 Tab 激活状态
+      document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      // 显示/隐藏对应的左侧导航区块
+      const testSection = document.getElementById('test-nav-section');
+      const evalSection = document.getElementById('eval-nav-section');
+      
+      if (tab === 'test') {
+        testSection.style.display = 'block';
+        evalSection.style.display = 'none';
+        // 默认显示测试模块的第一个子模块
+        showModule('query-test');
+        // 更新左侧导航激活状态
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        testSection.querySelector('.nav-item').classList.add('active');
+      } else {
+        testSection.style.display = 'none';
+        evalSection.style.display = 'block';
+        // 默认显示评估模块的第一个子模块
+        showModule('context-eval');
+        // 更新左侧导航激活状态
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        evalSection.querySelector('.nav-item').classList.add('active');
+      }
+    }
+
+    // 模块切换
+    function showModule(moduleId) {
+      // 更新导航
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      event.target.closest('.nav-item').classList.add('active');
+      
+      // 更新内容
+      document.querySelectorAll('.module-content').forEach(content => content.classList.remove('active'));
+      document.getElementById(moduleId).classList.add('active');
+    }
+
+    // 测试模式切换
+    function switchTestMode(mode) {
+      document.querySelectorAll('.test-mode-tab').forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (mode === 'single') {
+        document.getElementById('single-test-area').classList.remove('hidden');
+        document.getElementById('single-test-area').style.display = 'grid';
+        document.getElementById('batch-test-area').classList.remove('active');
+        document.getElementById('batch-test-area').style.display = 'none';
+      } else {
+        document.getElementById('single-test-area').classList.add('hidden');
+        document.getElementById('single-test-area').style.display = 'none';
+        document.getElementById('batch-test-area').classList.add('active');
+        document.getElementById('batch-test-area').style.display = 'block';
+      }
+    }
+
+    // 历史记录选择
+    document.querySelectorAll('.history-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.history-item').forEach(i => i.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
+  </script>
+</body>
+</html>

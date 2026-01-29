@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创建知识库 - 原型图</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --bg-tertiary: #f3f4f6;
+      --bg-elevated: #e5e7eb;
+      --border-default: #e5e7eb;
+      --border-subtle: #f3f4f6;
+      --border-accent: #6366f1;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #9ca3af;
+      --accent-primary: #6366f1;
+      --accent-success: #22c55e;
+      --accent-warning: #f59e0b;
+      --accent-error: #ef4444;
+      --accent-info: #0ea5e9;
+      --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --transition-fast: 150ms ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* 顶部导航 */
+    .top-nav {
+      height: 56px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+    }
+
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-back:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-title {
+      margin-left: 24px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* 主容器 */
+    .main-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .page-header {
+      margin-bottom: 40px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .page-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* 步骤指示器 */
+    .stepper {
+      display: flex;
+      justify-content: center;
+      padding: 32px 0;
+      margin-bottom: 40px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .step-connector {
+      width: 80px;
+      height: 2px;
+      background: var(--border-default);
+      margin: 0 12px;
+    }
+
+    .step-connector.completed {
+      background: var(--accent-primary);
+    }
+
+    .step-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      transition: var(--transition-fast);
+    }
+
+    .step.active .step-circle {
+      background: var(--gradient-primary);
+      border-color: transparent;
+      color: white;
+    }
+
+    .step.completed .step-circle {
+      background: var(--accent-success);
+      border-color: transparent;
+      color: white;
+    }
+
+    .step-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .step.active .step-label,
+    .step.completed .step-label {
+      color: var(--text-primary);
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 步骤内容区域 */
+    .step-content {
+      display: none;
+    }
+
+    .step-content.active {
+      display: block;
+    }
+
+    /* 内容卡片 */
+    .content-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title-icon {
+      font-size: 20px;
+    }
+
+    /* 表单 */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .form-row.full {
+      grid-template-columns: 1fr;
+    }
+
+    .form-row.triple {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+
+    .form-label .required {
+      color: var(--accent-error);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 14px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* 标签选择器 */
+    .tag-section {
+      margin-bottom: 24px;
+    }
+
+    .tag-section-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag-item {
+      padding: 10px 18px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .tag-item:hover {
+      border-color: var(--accent-primary);
+      color: var(--text-primary);
+    }
+
+    .tag-item.selected {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .tag-item .icon {
+      margin-right: 6px;
+    }
+
+    /* 业务场景标签（二级） */
+    .scene-tags {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-md);
+      display: none;
+    }
+
+    .scene-tags.visible {
+      display: block;
+    }
+
+    .scene-tags-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .scene-tag {
+      padding: 8px 14px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .scene-tag:hover {
+      border-color: var(--accent-info);
+    }
+
+    .scene-tag.selected {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: var(--accent-info);
+      color: var(--accent-info);
+    }
+
+    /* 上传区域 */
+    .upload-area {
+      border: 2px dashed var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      background: var(--bg-primary);
+    }
+
+    .upload-area:hover {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .upload-area.dragover {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .upload-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .upload-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .upload-formats {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .format-tag {
+      padding: 4px 10px;
+      background: var(--bg-tertiary);
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--gradient-primary);
+      border: none;
+      border-radius: var(--radius-md);
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+
+    /* 文件列表 */
+    .file-list {
+      margin-top: 24px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .file-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .file-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .file-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-status-badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .file-status-badge.success {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent-success);
+    }
+
+    .file-status-badge.pending {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-warning);
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .file-action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid var(--border-default);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .file-action-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    /* 配置区块 */
+    .config-section {
+      background: var(--bg-primary);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .config-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .config-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 选项卡组 */
+    .option-group {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-item {
+      flex: 1;
+      padding: 16px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      text-align: center;
+    }
+
+    .option-item:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .option-item.selected {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .option-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .option-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .option-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 模型卡片 */
+    .model-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      margin-bottom: 8px;
+    }
+
+    .model-card:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .model-card.selected {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .model-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .model-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .model-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .model-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .model-badge {
+      padding: 4px 10px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent-success);
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* 向量库选项 */
+    .db-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .db-option {
+      padding: 20px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      text-align: center;
+    }
+
+    .db-option:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .db-option.selected {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .db-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .db-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .db-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 成功页面 */
+    .success-container {
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .success-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--accent-success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin: 0 auto 24px;
+      animation: successPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes successPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .success-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .success-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .success-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    /* 底部按钮 */
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-success {
+      background: var(--accent-success);
+      color: white;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* 滑块样式 */
+    .slider-container {
+      margin-top: 8px;
+    }
+
+    .slider {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--bg-elevated);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .slider-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .slider-value {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-bottom: 8px;
+    }
+
+    /* 上传类型选择器 */
+    .upload-type-tabs {
+      display: flex;
+      gap: 16px;
+    }
+
+    .upload-type-tab {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+
+    .upload-type-tab:hover {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .upload-type-tab.active {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .upload-type-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .upload-type-content {
+      flex: 1;
+    }
+
+    .upload-type-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .upload-type-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .upload-type-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: white;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .upload-type-tab.active .upload-type-check {
+      display: flex;
+    }
+
+    .upload-type-content-area {
+      margin-top: 0;
+    }
+
+    /* 实体类型网格 */
+    .entity-type-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .entity-type-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .entity-type-item:hover {
+      border-color: var(--accent-primary);
+      color: var(--text-primary);
+    }
+
+    .entity-type-item.selected {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .entity-type-item.add-entity {
+      border-style: dashed;
+      color: var(--text-muted);
+    }
+
+    .entity-type-item.add-entity:hover {
+      border-color: var(--accent-info);
+      color: var(--accent-info);
+    }
+
+    .entity-icon {
+      font-size: 16px;
+    }
+
+    /* 图谱预览占位 */
+    .graph-preview-placeholder {
+      padding: 48px;
+      background: var(--bg-tertiary);
+      border: 2px dashed var(--border-default);
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+
+    .preview-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .preview-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .preview-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .graph-parse-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <a href="index.html" class="nav-back">
+      <span>←</span>
+      <span>返回知识库列表</span>
+    </a>
+    <span class="nav-title">创建知识库</span>
+  </nav>
+
+  <div class="main-container">
+    <!-- 页面标题 -->
+    <div class="page-header">
+      <h1 class="page-title">📚 创建知识库</h1>
+      <p class="page-desc">四步完成知识库创建与配置</p>
+    </div>
+
+    <!-- 步骤指示器 -->
+    <div class="stepper">
+      <div class="step active" onclick="goToStep(1)">
+        <div class="step-circle">1</div>
+        <div class="step-info">
+          <div class="step-label">基本信息</div>
+          <div class="step-desc">名称与分类</div>
+        </div>
+      </div>
+      <div class="step-connector" id="connector1"></div>
+      <div class="step" onclick="goToStep(2)">
+        <div class="step-circle">2</div>
+        <div class="step-info">
+          <div class="step-label">数据上传</div>
+          <div class="step-desc">上传文档</div>
+        </div>
+      </div>
+      <div class="step-connector" id="connector2"></div>
+      <div class="step" onclick="goToStep(3)">
+        <div class="step-circle">3</div>
+        <div class="step-info">
+          <div class="step-label">配置</div>
+          <div class="step-desc">模型与向量库</div>
+        </div>
+      </div>
+      <div class="step-connector" id="connector3"></div>
+      <div class="step" onclick="goToStep(4)">
+        <div class="step-circle">4</div>
+        <div class="step-info">
+          <div class="step-label">创建成功</div>
+          <div class="step-desc">完成发布</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 第一步：基本信息 ========== -->
+    <div class="step-content active" id="step1">
+      <!-- 基本信息卡片 -->
+      <div class="content-card">
+        <h3 class="card-title">
+          <span class="card-title-icon">📝</span>
+          知识库基本信息
+        </h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">
+              知识库名称
+              <span class="required">*</span>
+            </label>
+            <input type="text" class="form-input" placeholder="输入知识库名称..." value="客服-提现问题知识库" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">知识库图标</label>
+            <select class="form-select">
+              <option>📚 默认图标</option>
+              <option>💬 客服图标</option>
+              <option>💎 VIP图标</option>
+              <option>📢 广告图标</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="form-group">
+            <label class="form-label">描述</label>
+            <textarea class="form-input form-textarea" placeholder="简要描述这个知识库的用途...">包含用户提现相关的常见问题、操作流程和故障排查指南，用于客服机器人自动回复。</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 业务分类卡片 -->
+      <div class="content-card">
+        <h3 class="card-title">
+          <span class="card-title-icon">🏷️</span>
+          业务分类
+        </h3>
+
+        <!-- 一级标签：业务 -->
+        <div class="tag-section">
+          <div class="tag-section-title">选择业务领域（一级分类）<span class="required">*</span></div>
+          <div class="tag-grid">
+            <div class="tag-item selected" onclick="selectBusiness(this, 'service')">
+              <span class="icon">💬</span>客服
+            </div>
+            <div class="tag-item" onclick="selectBusiness(this, 'vip')">
+              <span class="icon">💎</span>VIP
+            </div>
+            <div class="tag-item" onclick="selectBusiness(this, 'ad')">
+              <span class="icon">📢</span>广告
+            </div>
+            <div class="tag-item" onclick="selectBusiness(this, 'payment')">
+              <span class="icon">💳</span>支付
+            </div>
+            <div class="tag-item" onclick="selectBusiness(this, 'content')">
+              <span class="icon">📱</span>内容
+            </div>
+            <div class="tag-item" onclick="selectBusiness(this, 'other')">
+              <span class="icon">📦</span>其他
+            </div>
+          </div>
+
+          <!-- 二级标签：业务场景 -->
+          <div class="scene-tags visible" id="service-scenes">
+            <div class="scene-tags-label">选择业务场景（二级分类）</div>
+            <div class="tag-grid">
+              <div class="scene-tag selected">提现</div>
+              <div class="scene-tag">充值</div>
+              <div class="scene-tag">账户问题</div>
+              <div class="scene-tag">订单查询</div>
+              <div class="scene-tag">退款</div>
+              <div class="scene-tag">投诉建议</div>
+              <div class="scene-tag">+ 添加场景</div>
+            </div>
+          </div>
+
+          <div class="scene-tags" id="vip-scenes">
+            <div class="scene-tags-label">选择业务场景（二级分类）</div>
+            <div class="tag-grid">
+              <div class="scene-tag">会员开通</div>
+              <div class="scene-tag">权益说明</div>
+              <div class="scene-tag">续费问题</div>
+              <div class="scene-tag">等级规则</div>
+              <div class="scene-tag">+ 添加场景</div>
+            </div>
+          </div>
+
+          <div class="scene-tags" id="ad-scenes">
+            <div class="scene-tags-label">选择业务场景（二级分类）</div>
+            <div class="tag-grid">
+              <div class="scene-tag">投放咨询</div>
+              <div class="scene-tag">账户管理</div>
+              <div class="scene-tag">数据报表</div>
+              <div class="scene-tag">素材审核</div>
+              <div class="scene-tag">+ 添加场景</div>
+            </div>
+          </div>
+
+          <div class="scene-tags" id="payment-scenes">
+            <div class="scene-tags-label">选择业务场景（二级分类）</div>
+            <div class="tag-grid">
+              <div class="scene-tag">支付失败</div>
+              <div class="scene-tag">退款问题</div>
+              <div class="scene-tag">账单查询</div>
+              <div class="scene-tag">绑卡问题</div>
+              <div class="scene-tag">+ 添加场景</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部操作按钮 -->
+      <div class="footer-actions">
+        <button class="btn btn-secondary">取消</button>
+        <div class="btn-group">
+          <button class="btn btn-secondary">保存草稿</button>
+          <button class="btn btn-primary" onclick="goToStep(2)">
+            <span>下一步：数据上传</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 第二步：数据上传 ========== -->
+    <div class="step-content" id="step2">
+      <!-- 上传类型选择 -->
+      <div class="content-card">
+        <h3 class="card-title">
+          <span class="card-title-icon">📦</span>
+          选择上传类型
+        </h3>
+
+        <div class="upload-type-tabs">
+          <div class="upload-type-tab active" onclick="switchUploadType('corpus')">
+            <div class="upload-type-icon">📋</div>
+            <div class="upload-type-content">
+              <div class="upload-type-title">规则语料上传</div>
+              <div class="upload-type-desc">上传文档，通过分段切片存储为向量检索</div>
+            </div>
+            <div class="upload-type-check">✓</div>
+          </div>
+          <div class="upload-type-tab" onclick="switchUploadType('graph')">
+            <div class="upload-type-icon">🕸️</div>
+            <div class="upload-type-content">
+              <div class="upload-type-title">图谱上传</div>
+              <div class="upload-type-desc">上传文档，解析为知识图谱进行结构化存储</div>
+            </div>
+            <div class="upload-type-check">✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 规则语料上传内容 ===== -->
+      <div class="upload-type-content-area" id="corpus-upload-area">
+        <!-- 文件上传卡片 -->
+        <div class="content-card">
+          <h3 class="card-title">
+            <span class="card-title-icon">📄</span>
+            文档上传
+          </h3>
+
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📁</div>
+            <div class="upload-title">拖拽文件到此处上传</div>
+            <div class="upload-desc">或点击选择本地文件</div>
+            <div class="upload-formats">
+              <span class="format-tag">PDF</span>
+              <span class="format-tag">DOCX</span>
+              <span class="format-tag">DOC</span>
+              <span class="format-tag">TXT</span>
+              <span class="format-tag">Markdown</span>
+              <span class="format-tag">Excel</span>
+              <span class="format-tag">CSV</span>
+              <span class="format-tag">HTML</span>
+            </div>
+            <button class="upload-btn">
+              <span>📂</span>
+              <span>选择文件</span>
+            </button>
+          </div>
+
+          <div class="file-list">
+            <div class="file-item">
+              <div class="file-info">
+                <div class="file-icon">📄</div>
+                <div>
+                  <div class="file-name">提现操作指南.pdf</div>
+                  <div class="file-meta">2.3 MB · PDF 文档</div>
+                </div>
+              </div>
+              <div class="file-status">
+                <span class="file-status-badge success">已上传</span>
+                <div class="file-actions">
+                  <button class="file-action-btn">👁️</button>
+                  <button class="file-action-btn">🗑️</button>
+                </div>
+              </div>
+            </div>
+            <div class="file-item">
+              <div class="file-info">
+                <div class="file-icon">📊</div>
+                <div>
+                  <div class="file-name">常见问题FAQ.xlsx</div>
+                  <div class="file-meta">856 KB · Excel 表格</div>
+                </div>
+              </div>
+              <div class="file-status">
+                <span class="file-status-badge success">已上传</span>
+                <div class="file-actions">
+                  <button class="file-action-btn">👁️</button>
+                  <button class="file-action-btn">🗑️</button>
+                </div>
+              </div>
+            </div>
+            <div class="file-item">
+              <div class="file-info">
+                <div class="file-icon">📝</div>
+                <div>
+                  <div class="file-name">银行卡限额说明.md</div>
+                  <div class="file-meta">45 KB · Markdown 文档</div>
+                </div>
+              </div>
+              <div class="file-status">
+                <span class="file-status-badge pending">上传中...</span>
+                <div class="file-actions">
+                  <button class="file-action-btn">⏸️</button>
+                  <button class="file-action-btn">🗑️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 文档更新模式 -->
+        <div class="content-card">
+          <h3 class="card-title">
+            <span class="card-title-icon">🔄</span>
+            文档更新模式
+          </h3>
+
+          <div class="option-group">
+            <div class="option-item selected" onclick="selectOption(this, 'update-mode')">
+              <div class="option-icon">🔄</div>
+              <div class="option-title">全量更新</div>
+              <div class="option-desc">清空现有数据，重新导入全部文档</div>
+            </div>
+            <div class="option-item" onclick="selectOption(this, 'update-mode')">
+              <div class="option-icon">➕</div>
+              <div class="option-title">增量追加</div>
+              <div class="option-desc">保留现有数据，追加新文档</div>
+            </div>
+            <div class="option-item" onclick="selectOption(this, 'update-mode')">
+              <div class="option-icon">📝</div>
+              <div class="option-title">覆盖更新</div>
+              <div class="option-desc">相同文件覆盖，新文件追加</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 图谱上传内容 ===== -->
+      <div class="upload-type-content-area" id="graph-upload-area" style="display: none;">
+        <!-- 文件上传卡片 -->
+        <div class="content-card">
+          <h3 class="card-title">
+            <span class="card-title-icon">📄</span>
+            文档上传
+          </h3>
+
+          <div class="upload-area" id="graphUploadArea">
+            <div class="upload-icon">📁</div>
+            <div class="upload-title">拖拽文件到此处上传</div>
+            <div class="upload-desc">上传用于解析知识图谱的文档</div>
+            <div class="upload-formats">
+              <span class="format-tag">PDF</span>
+              <span class="format-tag">DOCX</span>
+              <span class="format-tag">DOC</span>
+              <span class="format-tag">TXT</span>
+              <span class="format-tag">Markdown</span>
+              <span class="format-tag">JSON</span>
+            </div>
+            <button class="upload-btn">
+              <span>📂</span>
+              <span>选择文件</span>
+            </button>
+          </div>
+
+          <div class="file-list">
+            <div class="file-item">
+              <div class="file-info">
+                <div class="file-icon">📄</div>
+                <div>
+                  <div class="file-name">产品说明书.pdf</div>
+                  <div class="file-meta">5.2 MB · PDF 文档</div>
+                </div>
+              </div>
+              <div class="file-status">
+                <span class="file-status-badge success">已上传</span>
+                <div class="file-actions">
+                  <button class="file-action-btn">👁️</button>
+                  <button class="file-action-btn">🗑️</button>
+                </div>
+              </div>
+            </div>
+            <div class="file-item">
+              <div class="file-info">
+                <div class="file-icon">📄</div>
+                <div>
+                  <div class="file-name">业务流程文档.docx</div>
+                  <div class="file-meta">1.8 MB · Word 文档</div>
+                </div>
+              </div>
+              <div class="file-status">
+                <span class="file-status-badge success">已上传</span>
+                <div class="file-actions">
+                  <button class="file-action-btn">👁️</button>
+                  <button class="file-action-btn">🗑️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 图谱解析配置 -->
+        <div class="content-card">
+          <h3 class="card-title">
+            <span class="card-title-icon">🕸️</span>
+            文档解析为图谱
+          </h3>
+
+          <div class="graph-parse-section">
+            <!-- 解析模型选择 -->
+            <div class="config-section">
+              <div class="config-title">解析模型</div>
+              <div class="model-card selected" onclick="selectGraphModel(this)">
+                <div class="model-info">
+                  <div class="model-icon" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">🧠</div>
+                  <div>
+                    <div class="model-name">GPT-4o</div>
+                    <div class="model-meta">OpenAI · 高精度实体与关系抽取</div>
+                  </div>
+                </div>
+                <span class="model-badge">推荐</span>
+              </div>
+              <div class="model-card" onclick="selectGraphModel(this)">
+                <div class="model-info">
+                  <div class="model-icon" style="background: linear-gradient(135deg, #22c55e, #10b981);">⚡</div>
+                  <div>
+                    <div class="model-name">GPT-4o-mini</div>
+                    <div class="model-meta">OpenAI · 快速解析，性价比高</div>
+                  </div>
+                </div>
+              </div>
+              <div class="model-card" onclick="selectGraphModel(this)">
+                <div class="model-info">
+                  <div class="model-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">🔮</div>
+                  <div>
+                    <div class="model-name">Claude 3.5 Sonnet</div>
+                    <div class="model-meta">Anthropic · 复杂文档理解优秀</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 实体类型配置 -->
+            <div class="config-section">
+              <div class="config-title">实体类型配置</div>
+              <div class="entity-type-grid">
+                <div class="entity-type-item selected">
+                  <span class="entity-icon">👤</span>
+                  <span>人物</span>
+                </div>
+                <div class="entity-type-item selected">
+                  <span class="entity-icon">🏢</span>
+                  <span>组织</span>
+                </div>
+                <div class="entity-type-item selected">
+                  <span class="entity-icon">📍</span>
+                  <span>地点</span>
+                </div>
+                <div class="entity-type-item selected">
+                  <span class="entity-icon">📅</span>
+                  <span>时间</span>
+                </div>
+                <div class="entity-type-item">
+                  <span class="entity-icon">📦</span>
+                  <span>产品</span>
+                </div>
+                <div class="entity-type-item">
+                  <span class="entity-icon">💡</span>
+                  <span>概念</span>
+                </div>
+                <div class="entity-type-item">
+                  <span class="entity-icon">📊</span>
+                  <span>数据</span>
+                </div>
+                <div class="entity-type-item add-entity">
+                  <span class="entity-icon">➕</span>
+                  <span>自定义</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 关系抽取配置 -->
+            <div class="config-section">
+              <div class="config-title">关系抽取设置</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">抽取深度</label>
+                  <select class="form-select">
+                    <option>浅层抽取（直接关系）</option>
+                    <option selected>中层抽取（二级关系）</option>
+                    <option>深层抽取（多级关系）</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">置信度阈值</label>
+                  <select class="form-select">
+                    <option>低（0.5）- 更多关系</option>
+                    <option selected>中（0.7）- 平衡</option>
+                    <option>高（0.9）- 高精度</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 解析预览 -->
+            <div class="config-section">
+              <div class="config-header">
+                <div class="config-title">解析预览</div>
+                <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">
+                  <span>🔄</span>
+                  <span>预览解析结果</span>
+                </button>
+              </div>
+              <div class="graph-preview-placeholder">
+                <div class="preview-icon">🕸️</div>
+                <div class="preview-text">点击"预览解析结果"查看图谱结构</div>
+                <div class="preview-hint">预览将展示从文档中提取的实体和关系</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部操作按钮 -->
+      <div class="footer-actions">
+        <button class="btn btn-secondary" onclick="goToStep(1)">
+          <span>←</span>
+          <span>上一步</span>
+        </button>
+        <div class="btn-group">
+          <button class="btn btn-secondary">保存草稿</button>
+          <button class="btn btn-primary" onclick="goToStep(3)">
+            <span>下一步：配置</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 第三步：配置 ========== -->
+    <div class="step-content" id="step3">
+      <!-- 解析与切片配置 -->
+      <div class="content-card">
+        <h3 class="card-title">
+          <span class="card-title-icon">✂️</span>
+          解析与切片配置
+        </h3>
+
+        <div class="config-section">
+          <div class="config-title">分段设置</div>
+          <div class="form-row triple">
+            <div class="form-group">
+              <label class="form-label">分段长度</label>
+              <div class="slider-value" id="chunkSizeValue2">500</div>
+              <div class="slider-container">
+                <input type="range" class="slider" min="100" max="2000" value="500" 
+                  oninput="document.getElementById('chunkSizeValue2').textContent = this.value">
+              </div>
+              <div class="slider-labels">
+                <span class="slider-label">100</span>
+                <span class="slider-label">2000</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">分段重叠</label>
+              <div class="slider-value" id="overlapValue2">50</div>
+              <div class="slider-container">
+                <input type="range" class="slider" min="0" max="200" value="50"
+                  oninput="document.getElementById('overlapValue2').textContent = this.value">
+              </div>
+              <div class="slider-labels">
+                <span class="slider-label">0</span>
+                <span class="slider-label">200</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">分段规则</label>
+              <select class="form-select">
+                <option>自动分段</option>
+                <option>按段落分段</option>
+                <option>按句子分段</option>
+                <option>按标题分段</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <div class="config-title">高级选项</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">预处理规则</label>
+              <select class="form-select">
+                <option>智能清洗（推荐）</option>
+                <option>保留原始格式</option>
+                <option>纯文本提取</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">表格处理</label>
+              <select class="form-select">
+                <option>转为结构化文本</option>
+                <option>保留表格格式</option>
+                <option>忽略表格</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedding 模型配置 -->
+      <div class="content-card">
+        <h3 class="card-title">
+          <span class="card-title-icon">🧠</span>
+          Embedding 模型配置
+        </h3>
+
+        <div class="model-card selected" onclick="selectModel(this)">
+          <div class="model-info">
+            <div class="model-icon">🤖</div>
+            <div>
+              <div class="model-name">text-embedding-3-large</div>
+              <div class="model-meta">OpenAI · 3072 维 · 高精度</div>
+            </div>
+          </div>
+          <span class="model-badge">推荐</span>
+        </div>
+
+        <div class="model-card" onclick="selectModel(this)">
+          <div class="model-info">
+            <div class="model-icon" style="background: linear-gradient(135deg, #22c55e, #10b981);">🔮</div>
+            <div>
+              <div class="model-name">text-embedding-3-small</div>
+              <div class="model-meta">OpenAI · 1536 维 · 性价比高</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card" onclick="selectModel(this)">
+          <div class="model-info">
+            <div class="model-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">⚡</div>
+            <div>
+              <div class="model-name">bge-large-zh-v1.5</div>
+              <div class="model-meta">本地部署 · 1024 维 · 中文优化</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card" onclick="selectModel(this)">
+          <div class="model-info">
+            <div class="model-icon" style="background: linear-gradient(135deg, #0ea5e9, #6366f1);">🌐</div>
+            <div>
+              <div class="model-name">m3e-large</div>
+              <div class="model-meta">本地部署 · 1024 维 · 多语言</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 向量库配置 -->
+      <div class="content-card">
+        <h3 class="card-title">
+          <span class="card-title-icon">🗄️</span>
+          向量数据库配置
+        </h3>
+
+        <div class="db-options">
+          <div class="db-option selected" onclick="selectDB(this)">
+            <div class="db-icon">🔷</div>
+            <div class="db-name">Qdrant</div>
+            <div class="db-desc">高性能向量搜索引擎</div>
+          </div>
+          <div class="db-option" onclick="selectDB(this)">
+            <div class="db-icon">🐘</div>
+            <div class="db-name">PG</div>
+            <div class="db-desc">PostgreSQL 向量扩展</div>
+          </div>
+          <div class="db-option" onclick="selectDB(this)">
+            <div class="db-icon">🔗</div>
+            <div class="db-name">Neo4j</div>
+            <div class="db-desc">图数据库，支持知识图谱</div>
+          </div>
+        </div>
+
+        <div class="config-section" style="margin-top: 20px;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">索引类型</label>
+              <select class="form-select">
+                <option>HNSW（推荐）</option>
+                <option>IVF_FLAT</option>
+                <option>IVF_PQ</option>
+                <option>FLAT</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">相似度算法</label>
+              <select class="form-select">
+                <option>余弦相似度（Cosine）</option>
+                <option>欧几里得距离（L2）</option>
+                <option>内积（IP）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部操作按钮 -->
+      <div class="footer-actions">
+        <button class="btn btn-secondary" onclick="goToStep(2)">
+          <span>←</span>
+          <span>上一步</span>
+        </button>
+        <div class="btn-group">
+          <button class="btn btn-secondary">保存草稿</button>
+          <button class="btn btn-primary" onclick="goToStep(4)">
+            <span>创建知识库</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 第四步：创建成功 ========== -->
+    <div class="step-content" id="step4">
+      <div class="content-card">
+        <div class="success-container">
+          <div class="success-icon">✓</div>
+          <h2 class="success-title">🎉 知识库创建成功！</h2>
+          <p class="success-desc">您的知识库已成功创建，正在后台处理文档向量化</p>
+
+          <div class="success-stats">
+            <div class="stat-item">
+              <div class="stat-value">3</div>
+              <div class="stat-label">文档数量</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">156</div>
+              <div class="stat-label">预计分段</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">~2min</div>
+              <div class="stat-label">预计处理时间</div>
+            </div>
+          </div>
+
+          <div class="config-section" style="text-align: left; max-width: 500px; margin: 0 auto;">
+            <div class="config-title" style="margin-bottom: 16px;">📋 创建详情</div>
+            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-muted);">知识库名称</span>
+              <span>客服-提现问题知识库</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-muted);">业务分类</span>
+              <span>客服 / 提现</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-muted);">Embedding 模型</span>
+              <span>text-embedding-3-large</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-muted);">向量数据库</span>
+              <span>Qdrant</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+              <span style="color: var(--text-muted);">更新模式</span>
+              <span>全量更新</span>
+            </div>
+          </div>
+
+          <div class="success-actions" style="margin-top: 40px;">
+            <button class="btn btn-success" onclick="goToStep(2)">
+              <span>📄</span>
+              <span>继续上传文档</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+
+    function goToStep(step) {
+      // 隐藏所有步骤内容
+      document.querySelectorAll('.step-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      
+      // 显示目标步骤内容
+      document.getElementById('step' + step).classList.add('active');
+      
+      // 更新步骤指示器
+      const steps = document.querySelectorAll('.step');
+      const connectors = document.querySelectorAll('.step-connector');
+      
+      steps.forEach((stepEl, index) => {
+        stepEl.classList.remove('active', 'completed');
+        if (index + 1 < step) {
+          stepEl.classList.add('completed');
+        } else if (index + 1 === step) {
+          stepEl.classList.add('active');
+        }
+      });
+      
+      connectors.forEach((connector, index) => {
+        connector.classList.remove('completed');
+        if (index + 1 < step) {
+          connector.classList.add('completed');
+        }
+      });
+      
+      currentStep = step;
+      
+      // 滚动到顶部
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectBusiness(element, businessId) {
+      // 移除所有选中状态
+      document.querySelectorAll('.tag-item').forEach(tag => {
+        tag.classList.remove('selected');
+      });
+      element.classList.add('selected');
+
+      // 隐藏所有二级场景
+      document.querySelectorAll('.scene-tags').forEach(scene => {
+        scene.classList.remove('visible');
+      });
+
+      // 显示对应的二级场景
+      const sceneContainer = document.getElementById(businessId + '-scenes');
+      if (sceneContainer) {
+        sceneContainer.classList.add('visible');
+      }
+    }
+
+    function selectOption(element, group) {
+      const parent = element.parentElement;
+      parent.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('selected');
+      });
+      element.classList.add('selected');
+    }
+
+    function selectModel(element) {
+      document.querySelectorAll('.model-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      element.classList.add('selected');
+    }
+
+    function selectDB(element) {
+      document.querySelectorAll('.db-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      element.classList.add('selected');
+    }
+
+    // 上传类型切换
+    let currentUploadType = 'corpus';
+
+    function switchUploadType(type) {
+      currentUploadType = type;
+      
+      // 更新选项卡状态
+      document.querySelectorAll('.upload-type-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      event.currentTarget.classList.add('active');
+      
+      // 切换内容区域
+      document.getElementById('corpus-upload-area').style.display = type === 'corpus' ? 'block' : 'none';
+      document.getElementById('graph-upload-area').style.display = type === 'graph' ? 'block' : 'none';
+    }
+
+    // 图谱解析模型选择
+    function selectGraphModel(element) {
+      const container = element.closest('.config-section');
+      container.querySelectorAll('.model-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      element.classList.add('selected');
+    }
+
+    // 实体类型点击
+    document.querySelectorAll('.entity-type-item').forEach(item => {
+      item.addEventListener('click', function() {
+        if (!this.classList.contains('add-entity')) {
+          this.classList.toggle('selected');
+        }
+      });
+    });
+
+    // 场景标签点击
+    document.querySelectorAll('.scene-tag').forEach(tag => {
+      tag.addEventListener('click', function() {
+        if (!this.textContent.includes('添加')) {
+          this.classList.toggle('selected');
+        }
+      });
+    });
+
+    // 拖拽上传
+    const uploadArea = document.getElementById('uploadArea');
+    
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('dragover');
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      // 处理文件上传
+    });
+  </script>
+</body>
+</html>

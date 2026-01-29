@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户权限管理 - 原型图</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --bg-tertiary: #f3f4f6;
+      --bg-elevated: #e5e7eb;
+      --border-default: #e5e7eb;
+      --border-subtle: #f3f4f6;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #9ca3af;
+      --accent-primary: #6366f1;
+      --accent-success: #22c55e;
+      --accent-warning: #f59e0b;
+      --accent-error: #ef4444;
+      --accent-info: #0ea5e9;
+      --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --transition-fast: 150ms ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* 顶部导航 */
+    .top-nav {
+      height: 56px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-back:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      margin-left: 24px;
+    }
+
+    .nav-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: var(--transition-fast);
+    }
+
+    .nav-tab:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-tertiary);
+      color: var(--accent-primary);
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition-fast);
+    }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: white;
+    }
+
+    /* 主容器 */
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    /* 页面标题 */
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .page-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* 统计卡片 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* 内容区域 */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 24px;
+    }
+
+    /* 用户列表 */
+    .user-list-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .search-input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      width: 260px;
+    }
+
+    .search-input input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .search-input input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .filter-select {
+      padding: 10px 14px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    /* 用户表格 */
+    .user-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .user-table th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .user-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    .user-table tr:hover td {
+      background: var(--bg-tertiary);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .user-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-weight: 500;
+    }
+
+    .user-email {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .role-badge.admin {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--accent-error);
+    }
+
+    .role-badge.editor {
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent-primary);
+    }
+
+    .role-badge.viewer {
+      background: rgba(113, 113, 122, 0.15);
+      color: var(--text-secondary);
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-dot.online {
+      background: var(--accent-success);
+    }
+
+    .status-dot.offline {
+      background: var(--text-muted);
+    }
+
+    .kb-access {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .kb-tag {
+      padding: 4px 8px;
+      background: var(--bg-tertiary);
+      border-radius: 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .kb-tag.more {
+      background: var(--bg-elevated);
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid var(--border-default);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    /* 权限配置面板 */
+    .permission-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .panel-content {
+      padding: 24px;
+    }
+
+    .panel-section {
+      margin-bottom: 24px;
+    }
+
+    .panel-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 用户信息卡片 */
+    .user-card {
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .user-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .user-card-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .user-card-info {
+      flex: 1;
+    }
+
+    .user-card-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .user-card-email {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .user-card-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .meta-item {
+      padding: 12px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* 角色选择 */
+    .role-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .role-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .role-option:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .role-option.selected {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .role-radio {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border-default);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .role-option.selected .role-radio {
+      border-color: var(--accent-primary);
+    }
+
+    .role-option.selected .role-radio::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+    }
+
+    .role-content {
+      flex: 1;
+    }
+
+    .role-name {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .role-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .role-icon {
+      font-size: 20px;
+    }
+
+    /* 知识库权限 */
+    .kb-permission-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kb-permission-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-md);
+    }
+
+    .kb-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .kb-info {
+      flex: 1;
+    }
+
+    .kb-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .kb-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .kb-permission-select {
+      padding: 8px 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+
+    /* 文档权限 */
+    .doc-permission-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .doc-permission-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+    }
+
+    .doc-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-primary);
+    }
+
+    .doc-name {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    .doc-type {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 操作按钮 */
+    .panel-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* 邀请模态框 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.visible {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .modal-content {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .modal-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <div class="nav-left">
+      <a href="index.html" class="nav-back">
+        <span>←</span>
+        <span>返回</span>
+      </a>
+      <span class="nav-title">👥 用户权限管理</span>
+      <div class="nav-tabs">
+        <button class="nav-tab active">用户列表</button>
+        <button class="nav-tab">角色管理</button>
+        <button class="nav-tab">权限配置</button>
+        <button class="nav-tab">操作日志</button>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-primary" onclick="showInviteModal()">
+        <span>+</span>
+        <span>邀请成员</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <!-- 页面标题 -->
+    <div class="page-header">
+      <h1 class="page-title">👥 用户权限管理</h1>
+      <p class="page-desc">管理团队成员和知识库访问权限</p>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon" style="background: rgba(99, 102, 241, 0.15);">👥</div>
+        </div>
+        <div class="stat-value">24</div>
+        <div class="stat-label">团队成员</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon" style="background: rgba(239, 68, 68, 0.15);">👑</div>
+        </div>
+        <div class="stat-value">3</div>
+        <div class="stat-label">管理员</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon" style="background: rgba(34, 197, 94, 0.15);">✏️</div>
+        </div>
+        <div class="stat-value">12</div>
+        <div class="stat-label">编辑者</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon" style="background: rgba(113, 113, 122, 0.15);">👁️</div>
+        </div>
+        <div class="stat-value">9</div>
+        <div class="stat-label">只读成员</div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <!-- 用户列表 -->
+      <div class="user-list-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span>📋</span>
+            成员列表
+          </h2>
+          <div class="section-actions">
+            <div class="search-input">
+              <span>🔍</span>
+              <input type="text" placeholder="搜索成员..." />
+            </div>
+            <select class="filter-select">
+              <option>全部角色</option>
+              <option>管理员</option>
+              <option>编辑者</option>
+              <option>只读</option>
+            </select>
+          </div>
+        </div>
+
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>成员</th>
+              <th>角色</th>
+              <th>状态</th>
+              <th>知识库权限</th>
+              <th>最后活跃</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="user-info">
+                  <div class="user-avatar" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">张</div>
+                  <div class="user-details">
+                    <div class="user-name">张三</div>
+                    <div class="user-email">zhangsan@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge admin">👑 管理员</span></td>
+              <td>
+                <div class="status-indicator">
+                  <span class="status-dot online"></span>
+                  <span>在线</span>
+                </div>
+              </td>
+              <td>
+                <div class="kb-access">
+                  <span class="kb-tag">全部知识库</span>
+                </div>
+              </td>
+              <td>刚刚</td>
+              <td>
+                <div class="user-actions">
+                  <button class="action-btn">✏️</button>
+                  <button class="action-btn">🔒</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="user-info">
+                  <div class="user-avatar" style="background: linear-gradient(135deg, #22c55e, #10b981);">李</div>
+                  <div class="user-details">
+                    <div class="user-name">李四</div>
+                    <div class="user-email">lisi@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge editor">✏️ 编辑者</span></td>
+              <td>
+                <div class="status-indicator">
+                  <span class="status-dot online"></span>
+                  <span>在线</span>
+                </div>
+              </td>
+              <td>
+                <div class="kb-access">
+                  <span class="kb-tag">客服-提现</span>
+                  <span class="kb-tag">VIP会员</span>
+                </div>
+              </td>
+              <td>5分钟前</td>
+              <td>
+                <div class="user-actions">
+                  <button class="action-btn">✏️</button>
+                  <button class="action-btn">🗑️</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="user-info">
+                  <div class="user-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">王</div>
+                  <div class="user-details">
+                    <div class="user-name">王五</div>
+                    <div class="user-email">wangwu@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge editor">✏️ 编辑者</span></td>
+              <td>
+                <div class="status-indicator">
+                  <span class="status-dot offline"></span>
+                  <span>离线</span>
+                </div>
+              </td>
+              <td>
+                <div class="kb-access">
+                  <span class="kb-tag">广告投放</span>
+                </div>
+              </td>
+              <td>1小时前</td>
+              <td>
+                <div class="user-actions">
+                  <button class="action-btn">✏️</button>
+                  <button class="action-btn">🗑️</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="user-info">
+                  <div class="user-avatar" style="background: linear-gradient(135deg, #0ea5e9, #06b6d4);">赵</div>
+                  <div class="user-details">
+                    <div class="user-name">赵六</div>
+                    <div class="user-email">zhaoliu@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="role-badge viewer">👁️ 只读</span></td>
+              <td>
+                <div class="status-indicator">
+                  <span class="status-dot offline"></span>
+                  <span>离线</span>
+                </div>
+              </td>
+              <td>
+                <div class="kb-access">
+                  <span class="kb-tag">客服-提现</span>
+                  <span class="kb-tag more">+2</span>
+                </div>
+              </td>
+              <td>2天前</td>
+              <td>
+                <div class="user-actions">
+                  <button class="action-btn">✏️</button>
+                  <button class="action-btn">🗑️</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 权限配置面板 -->
+      <div class="permission-panel">
+        <div class="panel-header">
+          <span class="panel-title">权限配置</span>
+        </div>
+
+        <div class="panel-content">
+          <!-- 用户信息 -->
+          <div class="user-card">
+            <div class="user-card-header">
+              <div class="user-card-avatar" style="background: linear-gradient(135deg, #22c55e, #10b981);">李</div>
+              <div class="user-card-info">
+                <div class="user-card-name">李四</div>
+                <div class="user-card-email">lisi@example.com</div>
+              </div>
+            </div>
+            <div class="user-card-meta">
+              <div class="meta-item">
+                <div class="meta-label">加入时间</div>
+                <div class="meta-value">2025-12-01</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">最后登录</div>
+                <div class="meta-value">5分钟前</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 角色选择 -->
+          <div class="panel-section">
+            <div class="panel-section-title">
+              <span>👤</span>
+              角色权限
+            </div>
+            <div class="role-options">
+              <div class="role-option">
+                <div class="role-radio"></div>
+                <div class="role-content">
+                  <div class="role-name">管理员</div>
+                  <div class="role-desc">拥有所有权限，可管理成员和配置</div>
+                </div>
+                <span class="role-icon">👑</span>
+              </div>
+              <div class="role-option selected">
+                <div class="role-radio"></div>
+                <div class="role-content">
+                  <div class="role-name">编辑者</div>
+                  <div class="role-desc">可编辑知识库内容，但无法管理成员</div>
+                </div>
+                <span class="role-icon">✏️</span>
+              </div>
+              <div class="role-option">
+                <div class="role-radio"></div>
+                <div class="role-content">
+                  <div class="role-name">只读</div>
+                  <div class="role-desc">仅可查看知识库内容</div>
+                </div>
+                <span class="role-icon">👁️</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 知识库权限 -->
+          <div class="panel-section">
+            <div class="panel-section-title">
+              <span>📚</span>
+              知识库权限
+            </div>
+            <div class="kb-permission-list">
+              <div class="kb-permission-item">
+                <div class="kb-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">💬</div>
+                <div class="kb-info">
+                  <div class="kb-name">客服-提现问题</div>
+                  <div class="kb-meta">156 分段</div>
+                </div>
+                <select class="kb-permission-select">
+                  <option>编辑</option>
+                  <option>只读</option>
+                  <option>无权限</option>
+                </select>
+              </div>
+              <div class="kb-permission-item">
+                <div class="kb-icon" style="background: linear-gradient(135deg, #22c55e, #10b981);">💎</div>
+                <div class="kb-info">
+                  <div class="kb-name">VIP会员权益</div>
+                  <div class="kb-meta">89 分段</div>
+                </div>
+                <select class="kb-permission-select">
+                  <option>编辑</option>
+                  <option>只读</option>
+                  <option>无权限</option>
+                </select>
+              </div>
+              <div class="kb-permission-item">
+                <div class="kb-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">📢</div>
+                <div class="kb-info">
+                  <div class="kb-name">广告投放指南</div>
+                  <div class="kb-meta">234 分段</div>
+                </div>
+                <select class="kb-permission-select">
+                  <option selected>无权限</option>
+                  <option>只读</option>
+                  <option>编辑</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 文档级权限 -->
+          <div class="panel-section">
+            <div class="panel-section-title">
+              <span>📄</span>
+              文档级权限（精细控制）
+            </div>
+            <div class="doc-permission-list">
+              <div class="doc-permission-item">
+                <input type="checkbox" class="doc-checkbox" checked />
+                <span class="doc-name">提现操作指南.pdf</span>
+                <span class="doc-type">PDF</span>
+              </div>
+              <div class="doc-permission-item">
+                <input type="checkbox" class="doc-checkbox" checked />
+                <span class="doc-name">常见问题FAQ.md</span>
+                <span class="doc-type">MD</span>
+              </div>
+              <div class="doc-permission-item">
+                <input type="checkbox" class="doc-checkbox" />
+                <span class="doc-name">银行限额一览表.xlsx</span>
+                <span class="doc-type">Excel</span>
+              </div>
+              <div class="doc-permission-item">
+                <input type="checkbox" class="doc-checkbox" />
+                <span class="doc-name">内部操作手册.docx</span>
+                <span class="doc-type">Word</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button class="btn btn-secondary">取消</button>
+          <button class="btn btn-primary">保存权限</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 邀请成员模态框 -->
+  <div class="modal-overlay" id="inviteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">👥 邀请成员</h3>
+        <button class="modal-close" onclick="hideInviteModal()">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="form-group">
+          <label class="form-label">邮箱地址</label>
+          <input type="email" class="form-input" placeholder="输入成员邮箱..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">选择角色</label>
+          <select class="form-input">
+            <option>编辑者</option>
+            <option>只读</option>
+            <option>管理员</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">分配知识库</label>
+          <div class="kb-permission-list">
+            <div class="kb-permission-item">
+              <input type="checkbox" class="doc-checkbox" checked />
+              <div class="kb-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); width: 28px; height: 28px; font-size: 14px;">💬</div>
+              <span style="flex: 1;">客服-提现问题</span>
+            </div>
+            <div class="kb-permission-item">
+              <input type="checkbox" class="doc-checkbox" />
+              <div class="kb-icon" style="background: linear-gradient(135deg, #22c55e, #10b981); width: 28px; height: 28px; font-size: 14px;">💎</div>
+              <span style="flex: 1;">VIP会员权益</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="hideInviteModal()">取消</button>
+        <button class="btn btn-primary">发送邀请</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 角色选择
+    document.querySelectorAll('.role-option').forEach(option => {
+      option.addEventListener('click', function() {
+        document.querySelectorAll('.role-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
+
+    // 标签页切换
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    function showInviteModal() {
+      document.getElementById('inviteModal').classList.add('visible');
+    }
+
+    function hideInviteModal() {
+      document.getElementById('inviteModal').classList.remove('visible');
+    }
+  </script>
+</body>
+</html>

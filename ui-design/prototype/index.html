@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库管理系统</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --bg-tertiary: #f3f4f6;
+      --bg-elevated: #e5e7eb;
+      --border-default: #e5e7eb;
+      --border-subtle: #f3f4f6;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #9ca3af;
+      --accent-primary: #6366f1;
+      --accent-success: #22c55e;
+      --accent-warning: #f59e0b;
+      --accent-error: #ef4444;
+      --accent-info: #0ea5e9;
+      --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      --gradient-success: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+      --gradient-info: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-2xl: 24px;
+      --transition-fast: 150ms ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    /* 页面头部 */
+    .page-header {
+      text-align: center;
+      margin-bottom: 48px;
+      padding-top: 24px;
+    }
+
+    .page-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* 分组标题 */
+    .section-header {
+      margin-bottom: 24px;
+      margin-top: 48px;
+    }
+
+    .section-header:first-of-type {
+      margin-top: 0;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* 卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    /* 页面卡片 */
+    .page-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .page-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.12);
+    }
+
+    .page-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .card-icon.primary { background: var(--gradient-primary); }
+    .card-icon.success { background: var(--gradient-success); }
+    .card-icon.warning { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); }
+    .card-icon.info { background: var(--gradient-info); }
+    .card-icon.purple { background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%); }
+    .card-icon.cyan { background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 100%); }
+    .card-icon.rose { background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%); }
+
+    .card-info {
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .card-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .feature-tag {
+      padding: 6px 12px;
+      background: var(--bg-tertiary);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .card-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 快捷入口 */
+    .quick-access {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 60px;
+      padding: 32px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-2xl);
+    }
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 24px 32px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      transition: var(--transition-fast);
+    }
+
+    .quick-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    .quick-icon {
+      font-size: 32px;
+    }
+
+    .quick-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* 底部信息 */
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* 顶部导航 */
+    .top-nav {
+      height: 56px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .nav-logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">📚</div>
+      <span class="nav-logo-text">KnowledgeBase</span>
+    </a>
+  </nav>
+
+  <div class="main-container">
+    <!-- 页面头部 -->
+    <header class="page-header">
+      <h1 class="page-title">知识库管理系统</h1>
+      <p class="page-desc">
+        基于 Dify 的企业级知识库管理平台，包含知识库创建、文档管理、图谱展示、检索评测、用户权限等完整功能模块。
+      </p>
+    </header>
+
+    <!-- 核心功能模块 -->
+    <section class="section-header">
+      <h2 class="section-title">
+        <span>🎯</span>
+        核心功能模块
+      </h2>
+      <p class="section-desc">知识库管理的主要功能入口</p>
+    </section>
+
+    <div class="card-grid">
+      <!-- 知识库创建 -->
+      <a href="create-kb.html" class="page-card">
+        <div class="card-header">
+          <div class="card-icon primary">📚</div>
+          <div class="card-info">
+            <h3 class="card-title">知识库创建</h3>
+          </div>
+        </div>
+        <p class="card-desc">
+          支持分领域创建知识库，包含两级业务标签（业务/场景）、版本管理与回滚功能。
+        </p>
+        <div class="card-features">
+          <span class="feature-tag">二级标签</span>
+          <span class="feature-tag">版本管理</span>
+          <span class="feature-tag">增删改查</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">进入模块 →</span>
+        </div>
+      </a>
+
+      <!-- 知识库列表 -->
+      <a href="kb-list.html" class="page-card">
+        <div class="card-header">
+          <div class="card-icon success">📋</div>
+          <div class="card-info">
+            <h3 class="card-title">知识库列表</h3>
+          </div>
+        </div>
+        <p class="card-desc">
+          管理所有知识库，支持搜索筛选、批量操作、状态监控与快速导航。
+        </p>
+        <div class="card-features">
+          <span class="feature-tag">列表管理</span>
+          <span class="feature-tag">搜索筛选</span>
+          <span class="feature-tag">批量操作</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">进入模块 →</span>
+        </div>
+      </a>
+
+      <!-- 图谱展示 -->
+      <a href="knowledge-graph.html" class="page-card">
+        <div class="card-header">
+          <div class="card-icon purple">🔗</div>
+          <div class="card-info">
+            <h3 class="card-title">图谱展示</h3>
+          </div>
+        </div>
+        <p class="card-desc">
+          可视化知识图谱，支持节点编辑、SOP 流程管理、Mermaid 格式导出。
+        </p>
+        <div class="card-features">
+          <span class="feature-tag">图谱可视化</span>
+          <span class="feature-tag">SOP管理</span>
+          <span class="feature-tag">Mermaid</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">进入模块 →</span>
+        </div>
+      </a>
+
+      <!-- 知识库评测 -->
+      <a href="hit-testing.html" class="page-card">
+        <div class="card-header">
+          <div class="card-icon warning">📊</div>
+          <div class="card-info">
+            <h3 class="card-title">知识库评测</h3>
+          </div>
+        </div>
+        <p class="card-desc">
+          支持单条/批量命中测试、人工标注、命中率统计、评测历史回溯。
+        </p>
+        <div class="card-features">
+          <span class="feature-tag">批量测试</span>
+          <span class="feature-tag">人工标注</span>
+          <span class="feature-tag">历史回溯</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">进入模块 →</span>
+        </div>
+      </a>
+
+      <!-- 用户权限管理 -->
+      <a href="user-management.html" class="page-card">
+        <div class="card-header">
+          <div class="card-icon rose">👥</div>
+          <div class="card-info">
+            <h3 class="card-title">用户权限管理</h3>
+          </div>
+        </div>
+        <p class="card-desc">
+          管理员/编辑/只读角色管理，支持知识库级和文档级权限控制。
+        </p>
+        <div class="card-features">
+          <span class="feature-tag">角色管理</span>
+          <span class="feature-tag">知识库权限</span>
+          <span class="feature-tag">文档权限</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">进入模块 →</span>
+        </div>
+      </a>
+
+      <!-- API 管理 -->
+      <a href="api-management.html" class="page-card">
+        <div class="card-header">
+          <div class="card-icon cyan">🔌</div>
+          <div class="card-info">
+            <h3 class="card-title">API 管理</h3>
+          </div>
+        </div>
+        <p class="card-desc">
+          统一知识库检索 API，支持 API Key 管理、在线调试、调用统计。
+        </p>
+        <div class="card-features">
+          <span class="feature-tag">API 文档</span>
+          <span class="feature-tag">在线调试</span>
+          <span class="feature-tag">调用统计</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">进入模块 →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- 快捷入口 -->
+    <div class="quick-access">
+      <a href="create-kb.html" class="quick-btn">
+        <span class="quick-icon">📚</span>
+        <span class="quick-text">知识库创建</span>
+      </a>
+      <a href="kb-list.html" class="quick-btn">
+        <span class="quick-icon">📋</span>
+        <span class="quick-text">知识库列表</span>
+      </a>
+      <a href="knowledge-graph.html" class="quick-btn">
+        <span class="quick-icon">🔗</span>
+        <span class="quick-text">图谱展示</span>
+      </a>
+      <a href="hit-testing.html" class="quick-btn">
+        <span class="quick-icon">📊</span>
+        <span class="quick-text">知识库评测</span>
+      </a>
+      <a href="user-management.html" class="quick-btn">
+        <span class="quick-icon">👥</span>
+        <span class="quick-text">用户权限</span>
+      </a>
+      <a href="api-management.html" class="quick-btn">
+        <span class="quick-icon">🔌</span>
+        <span class="quick-text">API 管理</span>
+      </a>
+    </div>
+
+    <!-- 底部信息 -->
+    <footer class="footer">
+      <p class="footer-text">
+        知识库管理系统 · 基于 Dify · 2026
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

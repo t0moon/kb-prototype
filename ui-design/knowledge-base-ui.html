@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库管理系统 - UI 设计</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0d0f12;
+      --bg-secondary: #151820;
+      --bg-tertiary: #1c2028;
+      --bg-card: #1a1d24;
+      --bg-hover: #252830;
+      --border-subtle: #2a2e38;
+      --border-accent: #3b82f6;
+      --text-primary: #f0f2f5;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-green: #10b981;
+      --accent-orange: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-cyan: #06b6d4;
+      --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      --gradient-success: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* 页面标题 */
+    .page-title {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .page-title h1 {
+      font-size: 32px;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .page-title p {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    /* 功能模块网格 */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 24px;
+      padding: 40px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* 模块卡片 */
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .module-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(59, 130, 246, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .module-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .module-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .module-icon.blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+    .module-icon.purple { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+    .module-icon.green { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
+    .module-icon.orange { background: rgba(245, 158, 11, 0.15); color: var(--accent-orange); }
+    .module-icon.cyan { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); }
+
+    .module-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .module-badge {
+      margin-left: auto;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .module-badge.new {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+    }
+
+    .module-badge.core {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent-blue);
+    }
+
+    .module-content {
+      padding: 24px;
+    }
+
+    /* UI 预览框 */
+    .ui-preview {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .ui-preview-header {
+      background: var(--bg-tertiary);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .window-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .window-dot.red { background: #ff5f56; }
+    .window-dot.yellow { background: #ffbd2e; }
+    .window-dot.green { background: #27ca40; }
+
+    .ui-preview-body {
+      padding: 16px;
+      min-height: 200px;
+    }
+
+    /* 知识库列表预览 */
+    .kb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kb-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .kb-item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+    }
+
+    .kb-item-info {
+      flex: 1;
+    }
+
+    .kb-item-name {
+      font-weight: 500;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .kb-item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .kb-item-status {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .kb-item-status.active {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+    }
+
+    /* 文档分段预览 */
+    .segment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .segment-item {
+      padding: 12px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent-blue);
+      font-size: 13px;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .segment-item::after {
+      content: '编辑';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 4px 8px;
+      background: var(--accent-blue);
+      color: white;
+      border-radius: 4px;
+      font-size: 11px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .segment-item:hover::after {
+      opacity: 1;
+    }
+
+    .segment-number {
+      display: inline-block;
+      background: var(--bg-hover);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-right: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* DAG 画布预览 */
+    .dag-canvas {
+      position: relative;
+      min-height: 200px;
+    }
+
+    .dag-node {
+      position: absolute;
+      padding: 10px 16px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: grab;
+      transition: all 0.2s;
+    }
+
+    .dag-node:hover {
+      border-color: var(--accent-blue);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    }
+
+    .dag-node.start {
+      left: 20px;
+      top: 20px;
+      border-color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .dag-node.process {
+      left: 140px;
+      top: 80px;
+      border-color: var(--accent-blue);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .dag-node.split {
+      left: 260px;
+      top: 20px;
+      border-color: var(--accent-purple);
+      background: rgba(139, 92, 246, 0.1);
+    }
+
+    .dag-node.embed {
+      left: 260px;
+      top: 140px;
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    .dag-connection {
+      position: absolute;
+      height: 2px;
+      background: var(--border-subtle);
+      transform-origin: left center;
+    }
+
+    .dag-connection.c1 {
+      left: 90px;
+      top: 35px;
+      width: 50px;
+      transform: rotate(45deg);
+    }
+
+    .dag-connection.c2 {
+      left: 210px;
+      top: 95px;
+      width: 50px;
+      transform: rotate(-45deg);
+    }
+
+    .dag-connection.c3 {
+      left: 210px;
+      top: 95px;
+      width: 50px;
+      transform: rotate(45deg);
+    }
+
+    /* 命中测试预览 */
+    .hit-test {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hit-test-input {
+      display: flex;
+      gap: 8px;
+    }
+
+    .hit-test-input input {
+      flex: 1;
+      padding: 10px 14px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .hit-test-input button {
+      padding: 10px 16px;
+      background: var(--gradient-primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .hit-result {
+      padding: 12px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hit-result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .hit-score {
+      padding: 4px 8px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hit-content {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .hit-content mark {
+      background: rgba(245, 158, 11, 0.3);
+      color: var(--accent-orange);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* 元数据预览 */
+    .metadata-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metadata-item {
+      padding: 10px 12px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .metadata-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .metadata-value {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* 创建流程预览 */
+    .create-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      position: relative;
+    }
+
+    .step::after {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 60%;
+      width: 80%;
+      height: 2px;
+      background: var(--border-subtle);
+    }
+
+    .step:last-child::after {
+      display: none;
+    }
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    .step.active .step-circle {
+      background: var(--gradient-primary);
+      border-color: var(--accent-blue);
+      color: white;
+    }
+
+    .step.completed .step-circle {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: white;
+    }
+
+    .step-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .step.active .step-label {
+      color: var(--text-primary);
+    }
+
+    /* 数据源选择 */
+    .datasource-options {
+      display: flex;
+      gap: 10px;
+    }
+
+    .datasource-option {
+      flex: 1;
+      padding: 16px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .datasource-option:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .datasource-option.selected {
+      border-color: var(--accent-blue);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .datasource-option-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .datasource-option-label {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* 功能说明 */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .feature-item::before {
+      content: '✓';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+      border-radius: 50%;
+      font-size: 10px;
+    }
+
+    /* 大型预览区域 */
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .main-layout-preview {
+      display: grid;
+      grid-template-columns: 240px 1fr 300px;
+      gap: 1px;
+      background: var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      min-height: 350px;
+    }
+
+    .layout-sidebar {
+      background: var(--bg-secondary);
+      padding: 16px;
+    }
+
+    .layout-main {
+      background: var(--bg-secondary);
+      padding: 20px;
+    }
+
+    .layout-panel {
+      background: var(--bg-secondary);
+      padding: 16px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 20px;
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: all 0.2s;
+    }
+
+    .sidebar-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .sidebar-item.active {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent-blue);
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* 整体布局说明 */
+    .architecture-section {
+      padding: 40px;
+      background: var(--bg-secondary);
+      margin: 40px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .architecture-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .architecture-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .arch-card {
+      padding: 20px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .arch-card-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .arch-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .arch-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 编辑器预览 */
+    .editor-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      gap: 4px;
+      padding: 8px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+    }
+
+    .editor-btn {
+      padding: 6px 10px;
+      background: var(--bg-hover);
+      border: none;
+      border-radius: 4px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .editor-btn:hover {
+      background: var(--accent-blue);
+      color: white;
+    }
+
+    .editor-content {
+      padding: 16px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      min-height: 120px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .editor-content .highlight {
+      background: rgba(245, 158, 11, 0.2);
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    .editor-content .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 18px;
+      background: var(--accent-blue);
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-title">
+    <h1>📚 知识库管理系统</h1>
+    <p>Knowledge Base Management System - UI Design</p>
+  </div>
+
+  <!-- 整体架构说明 -->
+  <div class="architecture-section">
+    <h2 class="architecture-title">系统功能架构</h2>
+    <div class="architecture-grid">
+      <div class="arch-card">
+        <div class="arch-card-icon blue" style="background: rgba(59, 130, 246, 0.15); color: var(--accent-blue);">📁</div>
+        <div class="arch-card-title">知识库管理</div>
+        <div class="arch-card-desc">创建、配置和管理多个知识库</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-icon purple" style="background: rgba(139, 92, 246, 0.15); color: var(--accent-purple);">📄</div>
+        <div class="arch-card-title">文档处理</div>
+        <div class="arch-card-desc">上传、解析、分段和索引文档</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-icon green" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-green);">✏️</div>
+        <div class="arch-card-title">知识编辑</div>
+        <div class="arch-card-desc">局部修改已解析的知识片段</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-icon orange" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-orange);">🔀</div>
+        <div class="arch-card-title">DAG 管道</div>
+        <div class="arch-card-desc">可视化编辑知识处理流程</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-grid">
+
+    <!-- 整体布局预览 -->
+    <div class="module-card full-width">
+      <div class="module-header">
+        <div class="module-icon blue">🖥️</div>
+        <div class="module-title">整体界面布局</div>
+        <span class="module-badge core">主界面</span>
+      </div>
+      <div class="module-content">
+        <div class="ui-preview">
+          <div class="ui-preview-header">
+            <div class="window-dot red"></div>
+            <div class="window-dot yellow"></div>
+            <div class="window-dot green"></div>
+          </div>
+          <div class="main-layout-preview">
+            <!-- 左侧边栏 -->
+            <div class="layout-sidebar">
+              <div class="sidebar-section">
+                <div class="sidebar-section-title">知识库</div>
+                <div class="sidebar-item active">📚 产品文档</div>
+                <div class="sidebar-item">📊 技术规范</div>
+                <div class="sidebar-item">📖 用户手册</div>
+              </div>
+              <div class="sidebar-section">
+                <div class="sidebar-section-title">管理</div>
+                <div class="sidebar-item">📄 文档列表</div>
+                <div class="sidebar-item">🔍 命中测试</div>
+                <div class="sidebar-item">🔀 处理管道</div>
+                <div class="sidebar-item">⚙️ 设置</div>
+              </div>
+            </div>
+            <!-- 主内容区 -->
+            <div class="layout-main">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                  <div style="font-size: 18px; font-weight: 600; margin-bottom: 4px;">📚 产品文档</div>
+                  <div style="font-size: 13px; color: var(--text-muted);">共 156 个分段 · 最后更新: 2分钟前</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button style="padding: 8px 16px; background: var(--bg-tertiary); border: 1px solid var(--border-subtle); border-radius: 6px; color: var(--text-primary); font-size: 13px; cursor: pointer;">导入文档</button>
+                  <button style="padding: 8px 16px; background: var(--gradient-primary); border: none; border-radius: 6px; color: white; font-size: 13px; cursor: pointer;">+ 添加分段</button>
+                </div>
+              </div>
+              <div class="segment-list">
+                <div class="segment-item">
+                  <span class="segment-number">#001</span>
+                  本产品是一个基于大语言模型的知识库管理系统，支持多种文档格式...
+                </div>
+                <div class="segment-item">
+                  <span class="segment-number">#002</span>
+                  系统采用 RAG (Retrieval-Augmented Generation) 技术架构...
+                </div>
+                <div class="segment-item">
+                  <span class="segment-number">#003</span>
+                  向量检索模块支持多种嵌入模型，包括 OpenAI、通义千问等...
+                </div>
+              </div>
+            </div>
+            <!-- 右侧面板 -->
+            <div class="layout-panel">
+              <div class="panel-title">分段详情</div>
+              <div class="metadata-grid" style="grid-template-columns: 1fr;">
+                <div class="metadata-item">
+                  <div class="metadata-label">字符数</div>
+                  <div class="metadata-value">1,234</div>
+                </div>
+                <div class="metadata-item">
+                  <div class="metadata-label">Token 数</div>
+                  <div class="metadata-value">456</div>
+                </div>
+                <div class="metadata-item">
+                  <div class="metadata-label">命中次数</div>
+                  <div class="metadata-value">28</div>
+                </div>
+                <div class="metadata-item">
+                  <div class="metadata-label">状态</div>
+                  <div class="metadata-value" style="color: var(--accent-green);">✓ 已索引</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 知识库列表 -->
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon blue">📚</div>
+        <div class="module-title">知识库列表</div>
+        <span class="module-badge core">核心</span>
+      </div>
+      <div class="module-content">
+        <div class="ui-preview">
+          <div class="ui-preview-header">
+            <div class="window-dot red"></div>
+            <div class="window-dot yellow"></div>
+            <div class="window-dot green"></div>
+          </div>
+          <div class="ui-preview-body">
+            <div class="kb-list">
+              <div class="kb-item">
+                <div class="kb-item-icon">📚</div>
+                <div class="kb-item-info">
+                  <div class="kb-item-name">产品文档知识库</div>
+                  <div class="kb-item-meta">156 分段 · 向量索引</div>
+                </div>
+                <span class="kb-item-status active">已发布</span>
+              </div>
+              <div class="kb-item">
+                <div class="kb-item-icon" style="background: var(--gradient-success);">📖</div>
+                <div class="kb-item-info">
+                  <div class="kb-item-name">技术规范文档</div>
+                  <div class="kb-item-meta">89 分段 · 混合检索</div>
+                </div>
+                <span class="kb-item-status active">已发布</span>
+              </div>
+              <div class="kb-item">
+                <div class="kb-item-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">🔧</div>
+                <div class="kb-item-info">
+                  <div class="kb-item-name">API 接口文档</div>
+                  <div class="kb-item-meta">234 分段 · 父子分段</div>
+                </div>
+                <span class="kb-item-status" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-orange);">索引中</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">支持多种分段模式：通用文本、QA、父子分段</div>
+          <div class="feature-item">标签管理和权限控制</div>
+          <div class="feature-item">实时索引状态显示</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 知识编辑 (新功能) -->
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon green">✏️</div>
+        <div class="module-title">知识局部编辑</div>
+        <span class="module-badge new">新功能</span>
+      </div>
+      <div class="module-content">
+        <div class="ui-preview">
+          <div class="ui-preview-header">
+            <div class="window-dot red"></div>
+            <div class="window-dot yellow"></div>
+            <div class="window-dot green"></div>
+          </div>
+          <div class="ui-preview-body">
+            <div class="editor-preview">
+              <div class="editor-toolbar">
+                <button class="editor-btn">撤销</button>
+                <button class="editor-btn">重做</button>
+                <button class="editor-btn">|</button>
+                <button class="editor-btn">粗体</button>
+                <button class="editor-btn">高亮</button>
+                <button class="editor-btn" style="margin-left: auto; background: var(--accent-green); color: white;">保存并重新索引</button>
+              </div>
+              <div class="editor-content">
+                本产品是一个基于大语言模型的<span class="highlight">知识库管理系统</span>，支持多种文档格式的导入和解析。系统采用先进的<span class="cursor"></span>RAG 技术架构，能够高效地进行语义检索和知识问答。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">富文本编辑器支持</div>
+          <div class="feature-item">修改后自动重新嵌入</div>
+          <div class="feature-item">版本历史和回滚</div>
+          <div class="feature-item">批量编辑和替换</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAG 处理管道 (新功能) -->
+    <div class="module-card full-width">
+      <div class="module-header">
+        <div class="module-icon orange">🔀</div>
+        <div class="module-title">DAG 处理管道</div>
+        <span class="module-badge new">新功能</span>
+      </div>
+      <div class="module-content">
+        <div class="ui-preview">
+          <div class="ui-preview-header">
+            <div class="window-dot red"></div>
+            <div class="window-dot yellow"></div>
+            <div class="window-dot green"></div>
+          </div>
+          <div class="ui-preview-body" style="min-height: 280px;">
+            <div style="display: flex; gap: 20px;">
+              <!-- 左侧节点面板 -->
+              <div style="width: 160px; padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px;">节点类型</div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <div style="padding: 8px 12px; background: rgba(16, 185, 129, 0.1); border: 1px dashed var(--accent-green); border-radius: 4px; font-size: 12px; cursor: grab;">📥 数据源</div>
+                  <div style="padding: 8px 12px; background: rgba(59, 130, 246, 0.1); border: 1px dashed var(--accent-blue); border-radius: 4px; font-size: 12px; cursor: grab;">🔄 预处理</div>
+                  <div style="padding: 8px 12px; background: rgba(139, 92, 246, 0.1); border: 1px dashed var(--accent-purple); border-radius: 4px; font-size: 12px; cursor: grab;">✂️ 分段器</div>
+                  <div style="padding: 8px 12px; background: rgba(6, 182, 212, 0.1); border: 1px dashed var(--accent-cyan); border-radius: 4px; font-size: 12px; cursor: grab;">🧮 嵌入</div>
+                  <div style="padding: 8px 12px; background: rgba(245, 158, 11, 0.1); border: 1px dashed var(--accent-orange); border-radius: 4px; font-size: 12px; cursor: grab;">💾 存储</div>
+                </div>
+              </div>
+              <!-- 中间画布 -->
+              <div style="flex: 1; position: relative; background: var(--bg-tertiary); border-radius: var(--radius-sm); background-image: radial-gradient(circle, var(--border-subtle) 1px, transparent 1px); background-size: 20px 20px;">
+                <!-- 节点 -->
+                <div style="position: absolute; left: 40px; top: 100px; padding: 12px 20px; background: var(--bg-secondary); border: 2px solid var(--accent-green); border-radius: 8px; font-size: 13px; font-weight: 500;">
+                  📥 文件上传
+                  <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">PDF, DOCX, TXT</div>
+                </div>
+                <div style="position: absolute; left: 200px; top: 60px; padding: 12px 20px; background: var(--bg-secondary); border: 2px solid var(--accent-blue); border-radius: 8px; font-size: 13px; font-weight: 500;">
+                  🔄 文本清洗
+                  <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">去除噪音</div>
+                </div>
+                <div style="position: absolute; left: 200px; top: 140px; padding: 12px 20px; background: var(--bg-secondary); border: 2px solid var(--accent-blue); border-radius: 8px; font-size: 13px; font-weight: 500;">
+                  📝 元数据提取
+                  <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">标题、作者</div>
+                </div>
+                <div style="position: absolute; left: 380px; top: 100px; padding: 12px 20px; background: var(--bg-secondary); border: 2px solid var(--accent-purple); border-radius: 8px; font-size: 13px; font-weight: 500;">
+                  ✂️ 智能分段
+                  <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">语义分割</div>
+                </div>
+                <div style="position: absolute; left: 540px; top: 60px; padding: 12px 20px; background: var(--bg-secondary); border: 2px solid var(--accent-cyan); border-radius: 8px; font-size: 13px; font-weight: 500;">
+                  🧮 向量嵌入
+                  <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">text-embedding-3</div>
+                </div>
+                <div style="position: absolute; left: 540px; top: 140px; padding: 12px 20px; background: var(--bg-secondary); border: 2px solid var(--accent-orange); border-radius: 8px; font-size: 13px; font-weight: 500;">
+                  💾 向量存储
+                  <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">Qdrant</div>
+                </div>
+                <!-- 连线 (简化表示) -->
+                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                  <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                      <polygon points="0 0, 10 3.5, 0 7" fill="var(--border-subtle)" />
+                    </marker>
+                  </defs>
+                  <path d="M 140 115 Q 170 85, 200 85" stroke="var(--border-subtle)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+                  <path d="M 140 115 Q 170 145, 200 145" stroke="var(--border-subtle)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+                  <path d="M 310 85 Q 345 105, 380 105" stroke="var(--border-subtle)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+                  <path d="M 310 155 Q 345 115, 380 115" stroke="var(--border-subtle)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+                  <path d="M 490 115 Q 515 85, 540 85" stroke="var(--border-subtle)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+                  <path d="M 490 115 Q 515 145, 540 145" stroke="var(--border-subtle)" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+                </svg>
+              </div>
+              <!-- 右侧属性面板 -->
+              <div style="width: 200px; padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px;">节点属性</div>
+                <div style="font-size: 13px; font-weight: 500; margin-bottom: 12px;">✂️ 智能分段</div>
+                <div class="metadata-grid" style="grid-template-columns: 1fr; gap: 8px;">
+                  <div class="metadata-item">
+                    <div class="metadata-label">分段模式</div>
+                    <select style="width: 100%; padding: 6px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-primary); font-size: 12px;">
+                      <option>语义分段</option>
+                      <option>固定长度</option>
+                      <option>段落分割</option>
+                    </select>
+                  </div>
+                  <div class="metadata-item">
+                    <div class="metadata-label">最大 Token</div>
+                    <input type="number" value="512" style="width: 100%; padding: 6px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-primary); font-size: 12px;" />
+                  </div>
+                  <div class="metadata-item">
+                    <div class="metadata-label">重叠比例</div>
+                    <input type="number" value="10" style="width: 100%; padding: 6px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-primary); font-size: 12px;" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+          <div class="feature-item">拖拽式节点编排</div>
+          <div class="feature-item">实时预览处理结果</div>
+          <div class="feature-item">可保存为模板复用</div>
+          <div class="feature-item">支持条件分支逻辑</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 创建知识库 -->
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon purple">➕</div>
+        <div class="module-title">创建知识库</div>
+      </div>
+      <div class="module-content">
+        <div class="ui-preview">
+          <div class="ui-preview-header">
+            <div class="window-dot red"></div>
+            <div class="window-dot yellow"></div>
+            <div class="window-dot green"></div>
+          </div>
+          <div class="ui-preview-body">
+            <div class="create-steps">
+              <div class="step completed">
+                <div class="step-circle">✓</div>
+                <div class="step-label">选择数据源</div>
+              </div>
+              <div class="step active">
+                <div class="step-circle">2</div>
+                <div class="step-label">配置处理</div>
+              </div>
+              <div class="step">
+                <div class="step-circle">3</div>
+                <div class="step-label">嵌入索引</div>
+              </div>
+            </div>
+            <div class="datasource-options">
+              <div class="datasource-option selected">
+                <div class="datasource-option-icon">📁</div>
+                <div class="datasource-option-label">本地文件</div>
+              </div>
+              <div class="datasource-option">
+                <div class="datasource-option-icon">🌐</div>
+                <div class="datasource-option-label">网页抓取</div>
+              </div>
+              <div class="datasource-option">
+                <div class="datasource-option-icon">📝</div>
+                <div class="datasource-option-label">Notion</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">支持 PDF、Word、Markdown 等格式</div>
+          <div class="feature-item">网站自动抓取和同步</div>
+          <div class="feature-item">Notion 页面导入</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 命中测试 -->
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon cyan">🔍</div>
+        <div class="module-title">命中测试</div>
+      </div>
+      <div class="module-content">
+        <div class="ui-preview">
+          <div class="ui-preview-header">
+            <div class="window-dot red"></div>
+            <div class="window-dot yellow"></div>
+            <div class="window-dot green"></div>
+          </div>
+          <div class="ui-preview-body">
+            <div class="hit-test">
+              <div class="hit-test-input">
+                <input type="text" placeholder="输入查询内容测试检索效果..." value="什么是 RAG 技术?" />
+                <button>测试</button>
+              </div>
+              <div class="hit-result">
+                <div class="hit-result-header">
+                  <span style="font-size: 12px; color: var(--text-muted);">产品文档 · 分段 #002</span>
+                  <span class="hit-score">0.92</span>
+                </div>
+                <div class="hit-content">
+                  系统采用 <mark>RAG (Retrieval-Augmented Generation) 技术</mark>架构，能够高效地进行语义检索和知识问答...
+                </div>
+              </div>
+              <div class="hit-result">
+                <div class="hit-result-header">
+                  <span style="font-size: 12px; color: var(--text-muted);">技术规范 · 分段 #015</span>
+                  <span class="hit-score">0.87</span>
+                </div>
+                <div class="hit-content">
+                  <mark>RAG</mark> 是一种结合检索与生成的<mark>技术</mark>范式，通过向量检索获取相关上下文...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">实时检索结果预览</div>
+          <div class="feature-item">相似度分数展示</div>
+          <div class="feature-item">支持多模态检索</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 元数据管理 -->
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon green">🏷️</div>
+        <div class="module-title">元数据管理</div>
+      </div>
+      <div class="module-content">
+        <div class="ui-preview">
+          <div class="ui-preview-header">
+            <div class="window-dot red"></div>
+            <div class="window-dot yellow"></div>
+            <div class="window-dot green"></div>
+          </div>
+          <div class="ui-preview-body">
+            <div class="metadata-grid">
+              <div class="metadata-item">
+                <div class="metadata-label">文档标题</div>
+                <div class="metadata-value">产品使用手册 v2.0</div>
+              </div>
+              <div class="metadata-item">
+                <div class="metadata-label">作者</div>
+                <div class="metadata-value">技术文档组</div>
+              </div>
+              <div class="metadata-item">
+                <div class="metadata-label">创建日期</div>
+                <div class="metadata-value">2025-01-15</div>
+              </div>
+              <div class="metadata-item">
+                <div class="metadata-label">文档类型</div>
+                <div class="metadata-value">技术文档</div>
+              </div>
+              <div class="metadata-item">
+                <div class="metadata-label">语言</div>
+                <div class="metadata-value">中文</div>
+              </div>
+              <div class="metadata-item">
+                <div class="metadata-label">版本</div>
+                <div class="metadata-value">2.0.1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">自定义元数据字段</div>
+          <div class="feature-item">基于元数据的过滤检索</div>
+          <div class="feature-item">批量元数据编辑</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 设置 -->
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon purple">⚙️</div>
+        <div class="module-title">知识库设置</div>
+      </div>
+      <div class="module-content">
+        <div class="ui-preview">
+          <div class="ui-preview-header">
+            <div class="window-dot red"></div>
+            <div class="window-dot yellow"></div>
+            <div class="window-dot green"></div>
+          </div>
+          <div class="ui-preview-body">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+                <div style="font-size: 13px; font-weight: 500; margin-bottom: 8px;">检索模式</div>
+                <div style="display: flex; gap: 8px;">
+                  <label style="flex: 1; padding: 10px; background: rgba(59, 130, 246, 0.1); border: 2px solid var(--accent-blue); border-radius: 6px; font-size: 12px; text-align: center; cursor: pointer;">
+                    🎯 向量检索
+                  </label>
+                  <label style="flex: 1; padding: 10px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 12px; text-align: center; cursor: pointer;">
+                    📝 全文检索
+                  </label>
+                  <label style="flex: 1; padding: 10px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 12px; text-align: center; cursor: pointer;">
+                    🔀 混合检索
+                  </label>
+                </div>
+              </div>
+              <div style="padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
+                <div style="font-size: 13px; font-weight: 500; margin-bottom: 8px;">嵌入模型</div>
+                <select style="width: 100%; padding: 10px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 6px; color: var(--text-primary); font-size: 13px;">
+                  <option>text-embedding-3-large (OpenAI)</option>
+                  <option>text-embedding-ada-002 (OpenAI)</option>
+                  <option>通义千问 Embedding</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">多种检索策略配置</div>
+          <div class="feature-item">嵌入模型选择</div>
+          <div class="feature-item">重排序模型配置</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-title" style="margin-top: 40px; background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: none;">
+    <p style="color: var(--text-muted); font-size: 14px;">基于 Dify 知识库模块设计 · React Flow 可拖拽画布 · 支持局部知识编辑</p>
+  </div>
+
+</body>
+</html>
