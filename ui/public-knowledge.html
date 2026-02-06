@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公共知识 - Knowledge Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-tertiary: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border-default: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-primary: #3b82f6;
+      --accent-primary-light: #eff6ff;
+      --accent-success: #22c55e;
+      --accent-success-light: #dcfce7;
+      --accent-warning: #f59e0b;
+      --accent-warning-light: #fef3c7;
+      --accent-error: #ef4444;
+      --accent-error-light: #fee2e2;
+      --accent-info: #0ea5e9;
+      --accent-purple: #8b5cf6;
+      --accent-purple-light: #f3e8ff;
+      --accent-orange: #f97316;
+      --accent-orange-light: #ffedd5;
+      --sidebar-width: 240px;
+      --sidebar-collapsed: 64px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+      --transition-fast: 150ms ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ========== 左侧导航栏 ========== */
+    .sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--bg-primary);
+      border-right: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 100;
+      transition: width var(--transition-fast);
+    }
+
+    .sidebar.collapsed {
+      width: var(--sidebar-collapsed);
+    }
+
+    .sidebar-header {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-icon svg {
+      width: 18px;
+      height: 18px;
+      color: white;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed .logo-text {
+      display: none;
+    }
+
+    .logo-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .logo-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* 导航菜单 */
+    .sidebar-nav {
+      flex: 1;
+      padding: 12px 8px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition-fast);
+      margin-bottom: 2px;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-primary-light);
+      color: var(--accent-primary);
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .nav-label {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed .nav-label {
+      display: none;
+    }
+
+    .nav-sublabel {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .sidebar.collapsed .nav-sublabel {
+      display: none;
+    }
+
+    /* 侧边栏底部 */
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-primary);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+
+    .sidebar-collapse-btn:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .sidebar-collapse-btn svg {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--transition-fast);
+    }
+
+    .sidebar.collapsed .sidebar-collapse-btn svg {
+      transform: rotate(180deg);
+    }
+
+    .sidebar-version {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed .sidebar-version {
+      display: none;
+    }
+
+    /* ========== 主内容区 ========== */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      transition: margin-left var(--transition-fast);
+    }
+
+    .sidebar.collapsed ~ .main-content {
+      margin-left: var(--sidebar-collapsed);
+    }
+
+    .page-container {
+      padding: 32px 40px;
+      max-width: 1400px;
+    }
+
+    /* ========== 页面头部 ========== */
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .page-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ========== 选项卡 ========== */
+    .tabs-container {
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 4px;
+    }
+
+    .tab-item {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .tab-item:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-item.active {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    /* ========== 工具栏 ========== */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      max-width: 480px;
+    }
+
+    .search-box .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box .search-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px 12px 44px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      transition: var(--transition-fast);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .filter-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 18px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .view-toggle {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .view-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-primary);
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .view-btn:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .view-btn.active {
+      background: var(--bg-tertiary);
+      color: var(--accent-primary);
+    }
+
+    .view-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .view-btn + .view-btn {
+      border-left: 1px solid var(--border-default);
+    }
+
+    .create-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--accent-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .create-btn:hover {
+      background: #2563eb;
+    }
+
+    .create-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ========== 知识图谱卡片 ========== */
+    .graph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .graph-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+
+    .graph-card:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+    }
+
+    .graph-card.selected {
+      border-color: var(--accent-primary);
+      border-left: 3px solid var(--accent-primary);
+    }
+
+    .graph-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .graph-card-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-primary-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent-primary);
+    }
+
+    .graph-card-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .graph-card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .graph-card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .graph-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .status-tag {
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-tag.published {
+      background: var(--accent-success-light);
+      color: var(--accent-success);
+    }
+
+    .status-tag.draft {
+      background: var(--accent-warning-light);
+      color: var(--accent-warning);
+    }
+
+    .graph-card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .graph-card-stats {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .graph-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .meta-item svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .graph-card-versions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .version-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .version-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .version-tag {
+      padding: 4px 10px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .version-tag:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .version-tag.current {
+      background: var(--accent-primary-light);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .version-more {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tab-content {
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ========== 模态框 ========== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-fast);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .create-kb-modal {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      transform: scale(0.95);
+      transition: var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-overlay.active .create-kb-modal {
+      transform: scale(1);
+    }
+
+    .create-kb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .create-kb-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .create-kb-breadcrumb .active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .create-kb-close {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: var(--transition-fast);
+    }
+
+    .create-kb-close:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    /* 步骤指示器 */
+    .create-kb-stepper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 40px;
+      gap: 0;
+    }
+
+    .create-kb-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .create-kb-step-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition-fast);
+    }
+
+    .create-kb-step.active .create-kb-step-circle {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: white;
+    }
+
+    .create-kb-step.completed .create-kb-step-circle {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: white;
+    }
+
+    .create-kb-step-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .create-kb-step.active .create-kb-step-label,
+    .create-kb-step.completed .create-kb-step-label {
+      color: var(--text-primary);
+    }
+
+    .create-kb-step-connector {
+      width: 80px;
+      height: 2px;
+      background: var(--border-default);
+      margin: 0 12px;
+    }
+
+    .create-kb-step-connector.completed {
+      background: var(--accent-primary);
+    }
+
+    /* 模态框内容 */
+    .create-kb-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 40px 24px;
+    }
+
+    .create-kb-section {
+      display: none;
+    }
+
+    .create-kb-section.active {
+      display: block;
+    }
+
+    /* 表单样式 */
+    .create-kb-form-group {
+      margin-bottom: 24px;
+    }
+
+    .create-kb-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .create-kb-label-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .create-kb-label-text .required {
+      color: var(--accent-error);
+    }
+
+    .create-kb-label-action {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--accent-primary);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .create-kb-label-action:hover {
+      opacity: 0.8;
+    }
+
+    .create-kb-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+
+    .create-kb-input:focus {
+      border-color: var(--accent-primary);
+      background: var(--bg-primary);
+    }
+
+    .create-kb-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .create-kb-textarea {
+      min-height: 100px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .create-kb-char-count {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* 知识库类型 */
+    .create-kb-type-section {
+      margin-top: 8px;
+    }
+
+    .create-kb-type-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .create-kb-type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .create-kb-type-card {
+      padding: 20px;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+
+    .create-kb-type-card:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-light);
+    }
+
+    .create-kb-type-card.selected {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-light);
+    }
+
+    .create-kb-type-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .create-kb-type-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--accent-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .create-kb-type-card:nth-child(2) .create-kb-type-icon {
+      background: var(--accent-purple-light);
+    }
+
+    .create-kb-type-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .create-kb-type-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding-left: 52px;
+    }
+
+    .create-kb-type-check {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: white;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .create-kb-type-card.selected .create-kb-type-check {
+      display: flex;
+    }
+
+    /* 配置选项 */
+    .create-kb-config-section {
+      margin-bottom: 24px;
+    }
+
+    .create-kb-config-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .create-kb-config-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .create-kb-config-card {
+      padding: 16px;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .create-kb-config-card:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .create-kb-config-card.selected {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-light);
+    }
+
+    .create-kb-config-card-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .create-kb-config-card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 索引设置 */
+    .create-kb-index-section {
+      margin-bottom: 24px;
+    }
+
+    .create-kb-index-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .create-kb-slider-group {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .create-kb-slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .create-kb-slider-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .create-kb-slider-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    .create-kb-slider {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--bg-hover);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .create-kb-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    /* 模态框底部 */
+    .create-kb-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-default);
+      background: var(--bg-secondary);
+    }
+
+    .create-kb-footer-left,
+    .create-kb-footer-right {
+      display: flex;
+      gap: 12px;
+    }
+
+    .modal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border: none;
+    }
+
+    .modal-btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+
+    .modal-btn-secondary:hover {
+      background: var(--bg-hover);
+    }
+
+    .modal-btn-primary {
+      background: var(--accent-primary);
+      color: white;
+    }
+
+    .modal-btn-primary:hover {
+      background: #2563eb;
+    }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 1200px) {
+      .graph-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toolbar-left {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        max-width: none;
+      }
+
+      .toolbar-right {
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: var(--sidebar-collapsed);
+      }
+
+      .sidebar .logo-text,
+      .sidebar .nav-label,
+      .sidebar .nav-sublabel,
+      .sidebar .sidebar-version {
+        display: none;
+      }
+
+      .main-content {
+        margin-left: var(--sidebar-collapsed);
+      }
+
+      .page-container {
+        padding: 24px 20px;
+      }
+
+      .tabs {
+        width: 100%;
+        display: flex;
+      }
+
+      .tab-item {
+        flex: 1;
+        text-align: center;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .graph-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 左侧导航栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">知识中心</span>
+          <span class="logo-subtitle">Knowledge Platform</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </span>
+        <span class="nav-label">
+          总览
+          <span class="nav-sublabel">Overview</span>
+        </span>
+      </a>
+
+      <a href="qa-assistant.html" class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </span>
+        <span class="nav-label">
+          知识问答
+          <span class="nav-sublabel">Q&A Assistant</span>
+        </span>
+      </a>
+
+      <a href="kb-list.html" class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <span class="nav-label">
+          知识库
+          <span class="nav-sublabel">Knowledge Base</span>
+        </span>
+      </a>
+
+      <a href="public-knowledge.html" class="nav-item active">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+        </span>
+        <span class="nav-label">
+          公共知识
+          <span class="nav-sublabel">Public Knowledge</span>
+        </span>
+      </a>
+
+      <a href="system.html" class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </span>
+        <span class="nav-label">
+          系统管理
+          <span class="nav-sublabel">System</span>
+        </span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-collapse-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="sidebar-version">
+        <div>Version 2.1.0</div>
+        <div>© 2025 Enterprise RAG</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="main-content">
+    <div class="page-container">
+      <!-- 页面头部 -->
+      <header class="page-header">
+        <h1 class="page-title">公共知识</h1>
+        <p class="page-desc">结构化逻辑数据管理：知识图谱、业务流程、术语表</p>
+      </header>
+
+      <!-- 选项卡 -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-item active" data-tab="graph">知识图谱 Knowledge Graph</button>
+          <button class="tab-item" data-tab="process">业务流程 Business Process</button>
+          <button class="tab-item" data-tab="glossary">术语表 Glossary</button>
+        </div>
+      </div>
+
+      <!-- 工具栏 -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <span class="search-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input type="text" id="searchInput" placeholder="搜索知识图谱...">
+          </div>
+          <button class="filter-btn">筛选</button>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="view-toggle">
+            <button class="view-btn active" title="网格视图">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </button>
+            <button class="view-btn" title="列表视图">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <button class="create-btn" id="createBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span id="createBtnText">新建知识图谱</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 知识图谱内容 -->
+      <div class="tab-content" id="graphContent">
+        <div class="graph-grid">
+          <!-- 卡片 1 -->
+          <div class="graph-card selected">
+            <div class="graph-card-header">
+              <div class="graph-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="graph-card-info">
+                <div class="graph-card-title-row">
+                  <span class="graph-card-title">企业组织架构图谱</span>
+                  <span class="status-tag published">已发布</span>
+                </div>
+                <p class="graph-card-desc">公司组织架构、部门关系、人员层级等核心实体关系</p>
+                <div class="graph-card-stats">1247 个实体 • 3421 个关系</div>
+                <div class="graph-card-meta">
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    v2.3
+                  </span>
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2小时前 · 张三
+                  </span>
+                </div>
+                <div class="graph-card-versions">
+                  <span class="version-label">历史版本:</span>
+                  <div class="version-tags">
+                    <span class="version-tag current">v2.3</span>
+                    <span class="version-tag">v2.2</span>
+                    <span class="version-tag">v2.1</span>
+                    <span class="version-more">+2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 卡片 2 -->
+          <div class="graph-card">
+            <div class="graph-card-header">
+              <div class="graph-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="graph-card-info">
+                <div class="graph-card-title-row">
+                  <span class="graph-card-title">产品知识图谱</span>
+                  <span class="status-tag draft">草稿</span>
+                </div>
+                <p class="graph-card-desc">产品线、功能模块、技术栈及依赖关系</p>
+                <div class="graph-card-stats">856 个实体 • 2134 个关系</div>
+                <div class="graph-card-meta">
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    v1.8
+                  </span>
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    5小时前 · 李四
+                  </span>
+                </div>
+                <div class="graph-card-versions">
+                  <span class="version-label">历史版本:</span>
+                  <div class="version-tags">
+                    <span class="version-tag current">v1.8</span>
+                    <span class="version-tag">v1.7</span>
+                    <span class="version-tag">v1.6</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 卡片 3 -->
+          <div class="graph-card">
+            <div class="graph-card-header">
+              <div class="graph-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="graph-card-info">
+                <div class="graph-card-title-row">
+                  <span class="graph-card-title">客户关系图谱</span>
+                  <span class="status-tag published">已发布</span>
+                </div>
+                <p class="graph-card-desc">客户信息、交易记录、服务历史的关联关系</p>
+                <div class="graph-card-stats">3421 个实体 • 8967 个关系</div>
+                <div class="graph-card-meta">
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    v3.1
+                  </span>
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    1天前 · 王五
+                  </span>
+                </div>
+                <div class="graph-card-versions">
+                  <span class="version-label">历史版本:</span>
+                  <div class="version-tags">
+                    <span class="version-tag current">v3.1</span>
+                    <span class="version-tag">v3.0</span>
+                    <span class="version-tag">v2.9</span>
+                    <span class="version-more">+1</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 业务流程内容 -->
+      <div class="tab-content" id="processContent" style="display: none;">
+        <div class="graph-grid">
+          <!-- 业务流程卡片 1 -->
+          <div class="graph-card">
+            <div class="graph-card-header">
+              <div class="graph-card-icon" style="color: #22c55e;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </div>
+              <div class="graph-card-info">
+                <div class="graph-card-title-row">
+                  <span class="graph-card-title">客户服务工单处理流程</span>
+                  <span class="status-tag published">已发布</span>
+                </div>
+                <p class="graph-card-desc">从工单创建、分配、处理到关闭的完整流程</p>
+                <div class="graph-card-stats">12 个步骤 • 5 个分支</div>
+                <div class="graph-card-meta">
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    v1.5
+                  </span>
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    3小时前 · 赵六
+                  </span>
+                </div>
+                <div class="graph-card-versions">
+                  <span class="version-label">历史版本:</span>
+                  <div class="version-tags">
+                    <span class="version-tag current">v1.5</span>
+                    <span class="version-tag">v1.4</span>
+                    <span class="version-tag">v1.3</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 业务流程卡片 2 -->
+          <div class="graph-card">
+            <div class="graph-card-header">
+              <div class="graph-card-icon" style="color: #22c55e;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </div>
+              <div class="graph-card-info">
+                <div class="graph-card-title-row">
+                  <span class="graph-card-title">采购审批流程</span>
+                  <span class="status-tag published">已发布</span>
+                </div>
+                <p class="graph-card-desc">采购申请、审批、采购执行及验收流程</p>
+                <div class="graph-card-stats">8 个步骤 • 3 个分支</div>
+                <div class="graph-card-meta">
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    v2.1
+                  </span>
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    1天前 · 孙七
+                  </span>
+                </div>
+                <div class="graph-card-versions">
+                  <span class="version-label">历史版本:</span>
+                  <div class="version-tags">
+                    <span class="version-tag current">v2.1</span>
+                    <span class="version-tag">v2.0</span>
+                    <span class="version-tag">v1.9</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 业务流程卡片 3 -->
+          <div class="graph-card">
+            <div class="graph-card-header">
+              <div class="graph-card-icon" style="color: #22c55e;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </div>
+              <div class="graph-card-info">
+                <div class="graph-card-title-row">
+                  <span class="graph-card-title">新员工入职流程</span>
+                  <span class="status-tag draft">草稿</span>
+                </div>
+                <p class="graph-card-desc">从Offer发放到正式入职的全流程管理</p>
+                <div class="graph-card-stats">15 个步骤 • 4 个分支</div>
+                <div class="graph-card-meta">
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    v1.0
+                  </span>
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    6小时前 · 周八
+                  </span>
+                </div>
+                <div class="graph-card-versions">
+                  <span class="version-label">历史版本:</span>
+                  <div class="version-tags">
+                    <span class="version-tag current">v1.0</span>
+                    <span class="version-tag">v0.9-beta</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 术语表内容 -->
+      <div class="tab-content" id="glossaryContent" style="display: none;">
+        <div class="graph-grid">
+          <!-- 术语表卡片 1 -->
+          <div class="graph-card">
+            <div class="graph-card-header">
+              <div class="graph-card-icon" style="color: #8b5cf6;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <div class="graph-card-info">
+                <div class="graph-card-title-row">
+                  <span class="graph-card-title">技术术语词典</span>
+                  <span class="status-tag published">已发布</span>
+                </div>
+                <p class="graph-card-desc">公司常用技术术语及缩写定义</p>
+                <div class="graph-card-stats">523 个术语 • 12 个分类</div>
+                <div class="graph-card-meta">
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    v2.0
+                  </span>
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    1天前 · 管理员
+                  </span>
+                </div>
+                <div class="graph-card-versions">
+                  <span class="version-label">历史版本:</span>
+                  <div class="version-tags">
+                    <span class="version-tag current">v2.0</span>
+                    <span class="version-tag">v1.9</span>
+                    <span class="version-tag">v1.8</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 术语表卡片 2 -->
+          <div class="graph-card">
+            <div class="graph-card-header">
+              <div class="graph-card-icon" style="color: #8b5cf6;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <div class="graph-card-info">
+                <div class="graph-card-title-row">
+                  <span class="graph-card-title">业务术语表</span>
+                  <span class="status-tag published">已发布</span>
+                </div>
+                <p class="graph-card-desc">业务领域专业术语及定义说明</p>
+                <div class="graph-card-stats">287 个术语 • 8 个分类</div>
+                <div class="graph-card-meta">
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    v1.5
+                  </span>
+                  <span class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    3天前 · 运营团队
+                  </span>
+                </div>
+                <div class="graph-card-versions">
+                  <span class="version-label">历史版本:</span>
+                  <div class="version-tags">
+                    <span class="version-tag current">v1.5</span>
+                    <span class="version-tag">v1.4</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 创建知识库弹窗 -->
+  <div class="modal-overlay" id="createKbModal">
+    <div class="create-kb-modal">
+      <!-- 头部 -->
+      <div class="create-kb-header">
+        <div class="create-kb-breadcrumb">
+          <span>知识库</span>
+          <span>|</span>
+          <span class="active">创建知识库</span>
+        </div>
+        <button class="create-kb-close" onclick="hideCreateKbModal()">×</button>
+      </div>
+
+      <!-- 步骤指示器 -->
+      <div class="create-kb-stepper">
+        <div class="create-kb-step active" id="createStep1">
+          <div class="create-kb-step-circle">1</div>
+          <div class="create-kb-step-label">基础信息</div>
+        </div>
+        <div class="create-kb-step-connector" id="createConnector1"></div>
+        <div class="create-kb-step" id="createStep2">
+          <div class="create-kb-step-circle">2</div>
+          <div class="create-kb-step-label">选择配置</div>
+        </div>
+        <div class="create-kb-step-connector" id="createConnector2"></div>
+        <div class="create-kb-step" id="createStep3">
+          <div class="create-kb-step-circle">3</div>
+          <div class="create-kb-step-label">索引设置</div>
+        </div>
+      </div>
+
+      <!-- 内容区域 -->
+      <div class="create-kb-body">
+        <!-- 步骤1：基础信息 -->
+        <div class="create-kb-section active" id="createSection1">
+          <div class="create-kb-form-group">
+            <div class="create-kb-label">
+              <span class="create-kb-label-text">
+                知识库名称 <span class="required">*</span>
+              </span>
+            </div>
+            <input type="text" class="create-kb-input" id="kbNameInput" 
+              placeholder="请输入知识库名称" maxlength="20"
+              oninput="updateCharCount('kbNameInput', 'kbNameCount', 20)">
+            <div class="create-kb-char-count"><span id="kbNameCount">0</span> / 20</div>
+          </div>
+
+          <div class="create-kb-form-group">
+            <div class="create-kb-label">
+              <span class="create-kb-label-text">
+                知识库描述 <span class="required">*</span>
+              </span>
+              <span class="create-kb-label-action" onclick="showDescExample()">
+                <span>✨</span>
+                <span>示例</span>
+              </span>
+            </div>
+            <textarea class="create-kb-input create-kb-textarea" id="kbDescInput" 
+              placeholder="请输入知识库描述，介绍知识库中包含的内容，描述应简洁有力，便于未来检索时精准召回相关知识库" 
+              maxlength="200"
+              oninput="updateCharCount('kbDescInput', 'kbDescCount', 200)"></textarea>
+            <div class="create-kb-char-count"><span id="kbDescCount">0</span> / 200</div>
+          </div>
+
+          <div class="create-kb-type-section">
+            <div class="create-kb-type-label">知识库类型</div>
+            <div class="create-kb-type-grid">
+              <div class="create-kb-type-card selected" onclick="selectKbType(this, 'doc')">
+                <div class="create-kb-type-card-header">
+                  <div class="create-kb-type-icon">📄</div>
+                  <div class="create-kb-type-title">文档搜索</div>
+                </div>
+                <div class="create-kb-type-desc">上传文档，通过分段切片存储为向量进行语义检索</div>
+                <div class="create-kb-type-check">✓</div>
+              </div>
+              <div class="create-kb-type-card" onclick="selectKbType(this, 'data')">
+                <div class="create-kb-type-card-header">
+                  <div class="create-kb-type-icon">📊</div>
+                  <div class="create-kb-type-title">数据查询</div>
+                </div>
+                <div class="create-kb-type-desc">上传结构化数据，支持精确条件查询和数据分析</div>
+                <div class="create-kb-type-check">✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤2：选择配置 -->
+        <div class="create-kb-section" id="createSection2">
+          <div class="create-kb-config-section">
+            <div class="create-kb-config-title">
+              <span>🧠</span>
+              <span>Embedding 模型</span>
+            </div>
+            <div class="create-kb-config-grid">
+              <div class="create-kb-config-card selected" onclick="selectConfigCard(this, 'embedding')">
+                <div class="create-kb-config-card-name">text-embedding-3-large</div>
+                <div class="create-kb-config-card-desc">OpenAI · 3072 维 · 高精度</div>
+              </div>
+              <div class="create-kb-config-card" onclick="selectConfigCard(this, 'embedding')">
+                <div class="create-kb-config-card-name">text-embedding-3-small</div>
+                <div class="create-kb-config-card-desc">OpenAI · 1536 维 · 性价比高</div>
+              </div>
+              <div class="create-kb-config-card" onclick="selectConfigCard(this, 'embedding')">
+                <div class="create-kb-config-card-name">bge-large-zh-v1.5</div>
+                <div class="create-kb-config-card-desc">本地部署 · 1024 维 · 中文优化</div>
+              </div>
+              <div class="create-kb-config-card" onclick="selectConfigCard(this, 'embedding')">
+                <div class="create-kb-config-card-name">m3e-large</div>
+                <div class="create-kb-config-card-desc">本地部署 · 1024 维 · 多语言</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="create-kb-config-section">
+            <div class="create-kb-config-title">
+              <span>🗄️</span>
+              <span>向量数据库</span>
+            </div>
+            <div class="create-kb-config-grid">
+              <div class="create-kb-config-card selected" onclick="selectConfigCard(this, 'vectordb')">
+                <div class="create-kb-config-card-name">Qdrant</div>
+                <div class="create-kb-config-card-desc">高性能向量搜索引擎</div>
+              </div>
+              <div class="create-kb-config-card" onclick="selectConfigCard(this, 'vectordb')">
+                <div class="create-kb-config-card-name">PostgreSQL</div>
+                <div class="create-kb-config-card-desc">pgvector 向量扩展</div>
+              </div>
+              <div class="create-kb-config-card" onclick="selectConfigCard(this, 'vectordb')">
+                <div class="create-kb-config-card-name">Weaviate</div>
+                <div class="create-kb-config-card-desc">开源向量搜索引擎</div>
+              </div>
+              <div class="create-kb-config-card" onclick="selectConfigCard(this, 'vectordb')">
+                <div class="create-kb-config-card-name">Milvus</div>
+                <div class="create-kb-config-card-desc">云原生向量数据库</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤3：索引设置 -->
+        <div class="create-kb-section" id="createSection3">
+          <div class="create-kb-index-section">
+            <div class="create-kb-index-title">分段设置</div>
+            <div class="create-kb-slider-group">
+              <div class="create-kb-slider-row">
+                <span class="create-kb-slider-label">分段长度（tokens）</span>
+                <span class="create-kb-slider-value" id="chunkSizeValue">500</span>
+              </div>
+              <input type="range" class="create-kb-slider" min="100" max="2000" value="500"
+                oninput="document.getElementById('chunkSizeValue').textContent = this.value">
+            </div>
+          </div>
+
+          <div class="create-kb-index-section">
+            <div class="create-kb-slider-group">
+              <div class="create-kb-slider-row">
+                <span class="create-kb-slider-label">分段重叠（tokens）</span>
+                <span class="create-kb-slider-value" id="overlapValue">50</span>
+              </div>
+              <input type="range" class="create-kb-slider" min="0" max="200" value="50"
+                oninput="document.getElementById('overlapValue').textContent = this.value">
+            </div>
+          </div>
+
+          <div class="create-kb-index-section">
+            <div class="create-kb-index-title">检索设置</div>
+            <div class="create-kb-config-grid">
+              <div class="create-kb-config-card selected" onclick="selectConfigCard(this, 'retrieval')">
+                <div class="create-kb-config-card-name">语义检索</div>
+                <div class="create-kb-config-card-desc">基于向量相似度进行语义匹配</div>
+              </div>
+              <div class="create-kb-config-card" onclick="selectConfigCard(this, 'retrieval')">
+                <div class="create-kb-config-card-name">混合检索</div>
+                <div class="create-kb-config-card-desc">结合语义检索和关键词检索</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="create-kb-index-section">
+            <div class="create-kb-index-title">相似度算法</div>
+            <div class="create-kb-config-grid">
+              <div class="create-kb-config-card selected" onclick="selectConfigCard(this, 'similarity')">
+                <div class="create-kb-config-card-name">余弦相似度</div>
+                <div class="create-kb-config-card-desc">适用于大多数场景</div>
+              </div>
+              <div class="create-kb-config-card" onclick="selectConfigCard(this, 'similarity')">
+                <div class="create-kb-config-card-name">欧氏距离</div>
+                <div class="create-kb-config-card-desc">适用于密集向量</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部按钮 -->
+      <div class="create-kb-footer">
+        <div class="create-kb-footer-left">
+          <button class="modal-btn modal-btn-secondary" onclick="hideCreateKbModal()">取消</button>
+        </div>
+        <div class="create-kb-footer-right">
+          <button class="modal-btn modal-btn-secondary" id="createPrevBtn" onclick="prevCreateStep()" style="display: none;">
+            <span>←</span>
+            <span>上一步</span>
+          </button>
+          <button class="modal-btn modal-btn-primary" id="createNextBtn" onclick="nextCreateStep()">
+            <span>下一步</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+    }
+
+    // 选项卡配置
+    const tabConfig = {
+      graph: {
+        searchPlaceholder: '搜索知识图谱...',
+        createBtnText: '新建知识图谱',
+        contentId: 'graphContent'
+      },
+      process: {
+        searchPlaceholder: '搜索业务流程...',
+        createBtnText: '新建业务流程',
+        contentId: 'processContent'
+      },
+      glossary: {
+        searchPlaceholder: '搜索术语表...',
+        createBtnText: '新建术语表',
+        contentId: 'glossaryContent'
+      }
+    };
+
+    // 选项卡切换
+    document.querySelectorAll('.tab-item').forEach(tab => {
+      tab.addEventListener('click', function() {
+        // 更新选项卡状态
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+
+        // 获取选项卡类型
+        const tabType = this.dataset.tab;
+        const config = tabConfig[tabType];
+
+        // 更新搜索框占位符
+        document.getElementById('searchInput').placeholder = config.searchPlaceholder;
+
+        // 更新新建按钮文本
+        document.getElementById('createBtnText').textContent = config.createBtnText;
+
+        // 切换内容区域
+        document.querySelectorAll('.tab-content').forEach(content => {
+          content.style.display = 'none';
+        });
+        document.getElementById(config.contentId).style.display = 'block';
+      });
+    });
+
+    // 视图切换
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // 卡片选中切换
+    document.querySelectorAll('.graph-card').forEach(card => {
+      card.addEventListener('click', function() {
+        // 只在当前可见的内容区域中切换选中状态
+        const parentContent = this.closest('.tab-content');
+        parentContent.querySelectorAll('.graph-card').forEach(c => c.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
+
+    // ========== 创建知识库按钮 ==========
+    document.getElementById('createBtn').addEventListener('click', function() {
+      showCreateKbModal();
+    });
+
+    // ========== 创建知识库模态框功能 ==========
+    let currentCreateStep = 1;
+    const totalCreateSteps = 3;
+
+    function showCreateKbModal() {
+      document.getElementById('createKbModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      currentCreateStep = 1;
+      updateCreateSteps();
+      resetCreateForm();
+    }
+
+    function hideCreateKbModal() {
+      document.getElementById('createKbModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function resetCreateForm() {
+      document.getElementById('kbNameInput').value = '';
+      document.getElementById('kbDescInput').value = '';
+      document.getElementById('kbNameCount').textContent = '0';
+      document.getElementById('kbDescCount').textContent = '0';
+      
+      document.querySelectorAll('.create-kb-type-card').forEach((card, index) => {
+        card.classList.toggle('selected', index === 0);
+      });
+    }
+
+    function updateCreateSteps() {
+      for (let i = 1; i <= totalCreateSteps; i++) {
+        const stepEl = document.getElementById('createStep' + i);
+        stepEl.classList.remove('active', 'completed');
+        
+        if (i < currentCreateStep) {
+          stepEl.classList.add('completed');
+        } else if (i === currentCreateStep) {
+          stepEl.classList.add('active');
+        }
+        
+        if (i < totalCreateSteps) {
+          const connectorEl = document.getElementById('createConnector' + i);
+          connectorEl.classList.toggle('completed', i < currentCreateStep);
+        }
+      }
+
+      for (let i = 1; i <= totalCreateSteps; i++) {
+        const sectionEl = document.getElementById('createSection' + i);
+        sectionEl.classList.toggle('active', i === currentCreateStep);
+      }
+
+      const prevBtn = document.getElementById('createPrevBtn');
+      const nextBtn = document.getElementById('createNextBtn');
+
+      prevBtn.style.display = currentCreateStep === 1 ? 'none' : 'inline-flex';
+
+      if (currentCreateStep === totalCreateSteps) {
+        nextBtn.innerHTML = '<span>创建知识库</span>';
+      } else {
+        nextBtn.innerHTML = '<span>下一步</span><span>→</span>';
+      }
+    }
+
+    function nextCreateStep() {
+      if (currentCreateStep === 1) {
+        const name = document.getElementById('kbNameInput').value.trim();
+        const desc = document.getElementById('kbDescInput').value.trim();
+        
+        if (!name) {
+          alert('请输入知识库名称');
+          return;
+        }
+        if (!desc) {
+          alert('请输入知识库描述');
+          return;
+        }
+      }
+
+      if (currentCreateStep < totalCreateSteps) {
+        currentCreateStep++;
+        updateCreateSteps();
+      } else {
+        createKnowledgeBase();
+      }
+    }
+
+    function prevCreateStep() {
+      if (currentCreateStep > 1) {
+        currentCreateStep--;
+        updateCreateSteps();
+      }
+    }
+
+    function createKnowledgeBase() {
+      const name = document.getElementById('kbNameInput').value.trim();
+      alert('知识库「' + name + '」创建成功！');
+      hideCreateKbModal();
+    }
+
+    function updateCharCount(inputId, countId, maxLength) {
+      const input = document.getElementById(inputId);
+      const count = document.getElementById(countId);
+      count.textContent = input.value.length;
+    }
+
+    function showDescExample() {
+      const examples = [
+        '包含用户提现相关的常见问题、操作流程和故障排查指南，用于客服机器人自动回复',
+        '涵盖VIP会员权益说明、开通流程、续费问题等常见咨询内容',
+        '包含广告投放操作指南、账户管理、数据分析等相关知识'
+      ];
+      const randomExample = examples[Math.floor(Math.random() * examples.length)];
+      document.getElementById('kbDescInput').value = randomExample;
+      updateCharCount('kbDescInput', 'kbDescCount', 200);
+    }
+
+    function selectKbType(element, type) {
+      document.querySelectorAll('.create-kb-type-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      element.classList.add('selected');
+    }
+
+    function selectConfigCard(element, group) {
+      const parent = element.closest('.create-kb-config-section, .create-kb-index-section');
+      parent.querySelectorAll('.create-kb-config-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      element.classList.add('selected');
+    }
+
+    // 点击遮罩层关闭弹窗
+    document.getElementById('createKbModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        hideCreateKbModal();
+      }
+    });
+
+    // ESC 键关闭弹窗
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        hideCreateKbModal();
+      }
+    });
+  </script>
+</body>
+</html>

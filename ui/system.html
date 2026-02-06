@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统管理 - Knowledge Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-tertiary: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border-default: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-primary: #3b82f6;
+      --accent-primary-light: #eff6ff;
+      --accent-success: #22c55e;
+      --accent-success-light: #dcfce7;
+      --accent-warning: #f59e0b;
+      --accent-warning-light: #fef3c7;
+      --accent-error: #ef4444;
+      --accent-error-light: #fee2e2;
+      --sidebar-width: 240px;
+      --sidebar-collapsed: 64px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+      --transition-fast: 150ms ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ========== 左侧导航栏 ========== */
+    .sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--bg-primary);
+      border-right: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 100;
+      transition: width var(--transition-fast);
+    }
+
+    .sidebar.collapsed {
+      width: var(--sidebar-collapsed);
+    }
+
+    .sidebar-header {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-icon svg {
+      width: 18px;
+      height: 18px;
+      color: white;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed .logo-text {
+      display: none;
+    }
+
+    .logo-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .logo-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* 导航菜单 */
+    .sidebar-nav {
+      flex: 1;
+      padding: 12px 8px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition-fast);
+      margin-bottom: 2px;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-primary-light);
+      color: var(--accent-primary);
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .nav-label {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed .nav-label {
+      display: none;
+    }
+
+    .nav-sublabel {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .sidebar.collapsed .nav-sublabel {
+      display: none;
+    }
+
+    /* 侧边栏底部 */
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-collapse-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-primary);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+
+    .sidebar-collapse-btn:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .sidebar-collapse-btn svg {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--transition-fast);
+    }
+
+    .sidebar.collapsed .sidebar-collapse-btn svg {
+      transform: rotate(180deg);
+    }
+
+    .sidebar-version {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed .sidebar-version {
+      display: none;
+    }
+
+    /* ========== 主内容区 ========== */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      transition: margin-left var(--transition-fast);
+    }
+
+    .sidebar.collapsed ~ .main-content {
+      margin-left: var(--sidebar-collapsed);
+    }
+
+    .page-container {
+      padding: 32px 40px;
+      max-width: 900px;
+    }
+
+    /* ========== 页面头部 ========== */
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .page-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ========== 选项卡 ========== */
+    .tabs-container {
+      margin-bottom: 32px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 4px;
+    }
+
+    .tab-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .tab-item:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-item.active {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .tab-item svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ========== 表单区域 ========== */
+    .tab-content {
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .config-section {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--text-primary);
+    }
+
+    .section-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      transition: var(--transition-fast);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 44px;
+      transition: var(--transition-fast);
+    }
+
+    .form-select:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .input-with-action {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .input-with-action .form-input {
+      flex: 1;
+    }
+
+    .input-action {
+      font-size: 14px;
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .input-action:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== 用户管理表格 ========== */
+    .users-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .add-user-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--accent-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .add-user-btn:hover {
+      background: #2563eb;
+    }
+
+    .add-user-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .users-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .users-table th,
+    .users-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .users-table th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: var(--bg-tertiary);
+    }
+
+    .users-table th:first-child {
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    .users-table th:last-child {
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .users-table td {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .users-table tbody tr:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-primary-light);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .user-name {
+      font-weight: 500;
+    }
+
+    .user-email {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .role-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .role-tag.admin {
+      background: var(--accent-primary-light);
+      color: var(--accent-primary);
+    }
+
+    .role-tag.editor {
+      background: var(--accent-success-light);
+      color: var(--accent-success);
+    }
+
+    .role-tag.viewer {
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .status-dot::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-dot.active::before {
+      background: var(--accent-success);
+    }
+
+    .status-dot.inactive::before {
+      background: var(--text-muted);
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      background: var(--bg-primary);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .action-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ========== 权限矩阵 ========== */
+    .permission-matrix-header {
+      margin-bottom: 24px;
+    }
+
+    .permission-matrix-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .permission-matrix-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .permission-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+
+    .permission-matrix th,
+    .permission-matrix td {
+      padding: 16px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .permission-matrix th {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-tertiary);
+    }
+
+    .permission-matrix th:first-child {
+      text-align: left;
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    .permission-matrix th:last-child {
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .permission-matrix td:first-child {
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .permission-matrix tbody tr:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .permission-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border-default);
+      border-radius: 4px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--bg-primary);
+      transition: var(--transition-fast);
+      position: relative;
+    }
+
+    .permission-checkbox:checked {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .permission-checkbox:checked::after {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .permission-checkbox:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .save-permission-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--accent-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      float: right;
+    }
+
+    .save-permission-btn:hover {
+      background: #2563eb;
+    }
+
+    .save-permission-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: var(--sidebar-collapsed);
+      }
+
+      .sidebar .logo-text,
+      .sidebar .nav-label,
+      .sidebar .nav-sublabel,
+      .sidebar .sidebar-version {
+        display: none;
+      }
+
+      .main-content {
+        margin-left: var(--sidebar-collapsed);
+      }
+
+      .page-container {
+        padding: 24px 20px;
+      }
+
+      .tabs {
+        width: 100%;
+        display: flex;
+      }
+
+      .tab-item {
+        flex: 1;
+        justify-content: center;
+        padding: 10px 12px;
+      }
+
+      .tab-item span {
+        display: none;
+      }
+
+      .users-table {
+        font-size: 12px;
+      }
+
+      .users-table th,
+      .users-table td {
+        padding: 10px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 左侧导航栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">知识中心</span>
+          <span class="logo-subtitle">Knowledge Platform</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </span>
+        <span class="nav-label">
+          总览
+          <span class="nav-sublabel">Overview</span>
+        </span>
+      </a>
+
+      <a href="qa-assistant.html" class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </span>
+        <span class="nav-label">
+          知识问答
+          <span class="nav-sublabel">Q&A Assistant</span>
+        </span>
+      </a>
+
+      <a href="kb-list.html" class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <span class="nav-label">
+          知识库
+          <span class="nav-sublabel">Knowledge Base</span>
+        </span>
+      </a>
+
+      <a href="public-knowledge.html" class="nav-item">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+        </span>
+        <span class="nav-label">
+          公共知识
+          <span class="nav-sublabel">Public Knowledge</span>
+        </span>
+      </a>
+
+      <a href="system.html" class="nav-item active">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </span>
+        <span class="nav-label">
+          系统管理
+          <span class="nav-sublabel">System</span>
+        </span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-collapse-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="sidebar-version">
+        <div>Version 2.1.0</div>
+        <div>© 2025 Enterprise RAG</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="main-content">
+    <div class="page-container">
+      <!-- 页面头部 -->
+      <header class="page-header">
+        <h1 class="page-title">系统管理</h1>
+        <p class="page-desc">权限配置与模型服务设置</p>
+      </header>
+
+      <!-- 选项卡 -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-item active" data-tab="model">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span>模型配置</span>
+          </button>
+          <button class="tab-item" data-tab="permission">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>权限管理</span>
+          </button>
+          <button class="tab-item" data-tab="user">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>用户管理</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 模型配置内容 -->
+      <div class="tab-content" id="modelContent">
+        <!-- Embedding 模型配置 -->
+        <div class="config-section">
+          <div class="section-header">
+            <div class="section-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h2 class="section-title">Embedding 模型配置</h2>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">选择模型</label>
+            <select class="form-select">
+              <option value="text-embedding-3-large">OpenAI text-embedding-3-large</option>
+              <option value="text-embedding-3-small">OpenAI text-embedding-3-small</option>
+              <option value="text-embedding-ada-002">OpenAI text-embedding-ada-002</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">API Endpoint</label>
+            <input type="text" class="form-input" value="https://api.openai.com/v1/embeddings">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">向量维度</label>
+            <input type="text" class="form-input" value="1536">
+          </div>
+        </div>
+
+        <!-- LLM 服务配置 -->
+        <div class="config-section">
+          <div class="section-header">
+            <div class="section-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </div>
+            <h2 class="section-title">LLM 服务配置</h2>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">选择模型</label>
+            <select class="form-select">
+              <option value="gpt-4-turbo">GPT-4-turbo</option>
+              <option value="gpt-4">GPT-4</option>
+              <option value="gpt-3.5-turbo">GPT-3.5-turbo</option>
+              <option value="claude-3-opus">Claude 3 Opus</option>
+              <option value="claude-3-sonnet">Claude 3 Sonnet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">API Key</label>
+            <div class="input-with-action">
+              <input type="password" class="form-input" value="sk-xxxxxxxxxxxxxxxxxxxxxxxx">
+              <a class="input-action" onclick="testConnection()">测试连接</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 权限管理内容 -->
+      <div class="tab-content" id="permissionContent" style="display: none;">
+        <div class="config-section">
+          <div class="permission-matrix-header">
+            <h2 class="permission-matrix-title">权限矩阵</h2>
+            <p class="permission-matrix-desc">配置不同角色对各功能模块的访问权限</p>
+          </div>
+
+          <table class="permission-matrix">
+            <thead>
+              <tr>
+                <th>功能模块 \ 角色</th>
+                <th>管理员 (Admin)</th>
+                <th>运营 (Operator)</th>
+                <th>编辑 (Editor)</th>
+                <th>访客 (Viewer)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>知识库管理</td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+              </tr>
+              <tr>
+                <td>文档上传</td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+              </tr>
+              <tr>
+                <td>图谱编辑</td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+              </tr>
+              <tr>
+                <td>SOP修改</td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+              </tr>
+              <tr>
+                <td>术语表编辑</td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+              </tr>
+              <tr>
+                <td>检索测试</td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+              </tr>
+              <tr>
+                <td>系统配置</td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+              </tr>
+              <tr>
+                <td>用户管理</td>
+                <td><input type="checkbox" class="permission-checkbox" checked></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+                <td><input type="checkbox" class="permission-checkbox"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button class="save-permission-btn" onclick="savePermissions()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            保存权限配置
+          </button>
+        </div>
+      </div>
+
+      <!-- 用户管理内容 -->
+      <div class="tab-content" id="userContent" style="display: none;">
+        <div class="config-section">
+          <div class="users-header">
+            <h2 class="section-title">用户列表</h2>
+            <button class="add-user-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              添加用户
+            </button>
+          </div>
+
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>用户</th>
+                <th>角色</th>
+                <th>状态</th>
+                <th>最后登录</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar">张</div>
+                    <div>
+                      <div class="user-name">张三</div>
+                      <div class="user-email">zhangsan@company.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-tag admin">管理员</span></td>
+                <td><span class="status-dot active">活跃</span></td>
+                <td>2小时前</td>
+                <td>
+                  <div class="action-btns">
+                    <button class="action-btn" title="编辑">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button class="action-btn" title="删除">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar">李</div>
+                    <div>
+                      <div class="user-name">李四</div>
+                      <div class="user-email">lisi@company.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-tag editor">编辑者</span></td>
+                <td><span class="status-dot active">活跃</span></td>
+                <td>1天前</td>
+                <td>
+                  <div class="action-btns">
+                    <button class="action-btn" title="编辑">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button class="action-btn" title="删除">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar">王</div>
+                    <div>
+                      <div class="user-name">王五</div>
+                      <div class="user-email">wangwu@company.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="role-tag viewer">查看者</span></td>
+                <td><span class="status-dot inactive">离线</span></td>
+                <td>3天前</td>
+                <td>
+                  <div class="action-btns">
+                    <button class="action-btn" title="编辑">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button class="action-btn" title="删除">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+    }
+
+    // 选项卡配置
+    const tabConfig = {
+      model: 'modelContent',
+      permission: 'permissionContent',
+      user: 'userContent'
+    };
+
+    // 选项卡切换
+    document.querySelectorAll('.tab-item').forEach(tab => {
+      tab.addEventListener('click', function() {
+        // 更新选项卡状态
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+
+        // 获取选项卡类型
+        const tabType = this.dataset.tab;
+        const contentId = tabConfig[tabType];
+
+        // 切换内容区域
+        document.querySelectorAll('.tab-content').forEach(content => {
+          content.style.display = 'none';
+        });
+        document.getElementById(contentId).style.display = 'block';
+      });
+    });
+
+    // 测试连接
+    function testConnection() {
+      alert('连接测试中...\n\n连接成功！API 密钥有效。');
+    }
+
+    // 保存权限配置
+    function savePermissions() {
+      alert('权限配置已保存！');
+    }
+  </script>
+</body>
+</html>
